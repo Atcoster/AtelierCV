@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 <!-- Release Please automatically manages upcoming version sections above [0.1.0]. -->
 
+## [0.9.0](https://github.com/Atcoster/AtelierCV/compare/v0.1.0...v0.9.0) (2026-12-14)
+
+
+### Features
+
+* initial public release of AtelierCV ([f3527eb](https://github.com/Atcoster/AtelierCV/commit/f3527eb926ebccc36204f2d0e4cb69bfe51dbff4))
+* upgrade dashboard analytics, responsive mobile UI, and CI hardening ([#15](https://github.com/Atcoster/AtelierCV/issues/15)) ([c2a5f0c](https://github.com/Atcoster/AtelierCV/commit/c2a5f0c4ce1beb40293661974e1221a18826aa2b))
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
