@@ -2,7 +2,7 @@
   "name": "ateliercv-desktop",
   "productName": "AtelierCV",
   "desktopName": "ateliercv.desktop",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "type": "module",
   "main": "main.mjs",
