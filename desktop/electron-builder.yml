@@ -1,6 +1,7 @@
 appId: com.ateliercv.studio
 productName: AtelierCV
 copyright: Copyright © 2026 AtelierCV Contributors
+publish: null
 directories:
   output: release
   buildResources: resources
@@ -13,6 +14,8 @@ files:
 extraResources:
   - from: app-bundle
     to: app-bundle
+  - from: app-bundle/node_modules
+    to: app-bundle/node_modules
 asar: true
 win:
   target:
@@ -36,6 +39,8 @@ portable:
 mac:
   category: public.app-category.productivity
   icon: resources/icon.png
+  identity: "-"
+  hardenedRuntime: false
   target:
     - target: dmg
       arch:
@@ -49,6 +54,8 @@ mac:
 linux:
   category: Office
   icon: resources/icon.png
+  maintainer: AtelierCV Contributors <maintainers@ateliercv.studio>
+  syncDesktopName: true
   target:
     - target: AppImage
       arch:

@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       tag_name:
-        description: Release tag created by Release Please (e.g. v0.9.0)
+        description: Release tag created by Release Please (e.g. v0.9.1)
         required: false
         type: string
         default: ''
@@ -12,54 +12,128 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Existing release tag to attach installers to (e.g. v0.9.1). Leave blank for a dry-run build.
+        required: false
+        type: string
+        default: ''
+      platforms:
+        description: Which OS installers to build
+        required: false
+        type: choice
+        default: all
+        options:
+          - all
+          - windows
+          - macos
+          - linux
 
 concurrency:
-  group: ${{ github.workflow }}-${{ inputs.tag_name || github.ref }}
+  group: release-desktop-${{ inputs.tag_name || github.ref_name }}
   cancel-in-progress: false
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
+  prepare:
+    name: Validate Tag & Build Matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      matrix: ${{ steps.resolve.outputs.matrix }}
+    steps:
+      - name: Resolve tag and target platforms
+        id: resolve
+        shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag_name }}
+          INPUT_PLATFORMS: ${{ inputs.platforms || 'all' }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_PATH: ${{ github.ref }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          TAG=""
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [[ "$REF_PATH" == refs/tags/v* ]]; then
+            TAG="$REF_NAME"
+          fi
+
+          if [ -n "$TAG" ]; then
+            if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::Invalid release tag '$TAG'. Expected semver format vX.Y.Z or vX.Y.Z-prerelease."
+              exit 1
+            fi
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+              if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+                echo "::error::GitHub Release '$TAG' does not exist. Create the release first or leave tag_name blank for a dry-run build."
+                exit 1
+              fi
+            fi
+          fi
+
+          MATRIX=$(node - <<'EOF'
+          const choice = process.env.INPUT_PLATFORMS || 'all';
+          const all = [
+            {
+              label: 'Windows',
+              os: 'windows-latest',
+              distCmd: 'npm --prefix desktop run dist:win',
+              minBundles: 1,
+            },
+            {
+              label: 'macOS',
+              os: 'macos-15-intel',
+              distCmd: 'npm --prefix desktop run dist:mac',
+              minBundles: 2,
+            },
+            {
+              label: 'Linux',
+              os: 'ubuntu-latest',
+              distCmd: 'npm --prefix desktop run dist:linux',
+              minBundles: 1,
+            },
+          ];
+          const selected =
+            choice === 'all'
+              ? all
+              : all.filter((entry) => entry.label.toLowerCase() === choice.toLowerCase());
+          if (selected.length === 0) {
+            throw new Error(`Unknown platform selection: ${choice}`);
+          }
+          console.log(JSON.stringify(selected));
+          EOF
+          )
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+
   build-desktop:
     name: Build (${{ matrix.label }})
+    needs: prepare
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 45
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - label: Windows
-            os: windows-latest
-            distCmd: npm --prefix desktop run dist:win
-          - label: macOS
-            os: macos-latest
-            distCmd: npm --prefix desktop run dist:mac
-          - label: Linux
-            os: ubuntu-latest
-            distCmd: npm --prefix desktop run dist:linux
+        include: ${{ fromJson(needs.prepare.outputs.matrix) }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.tag_name || github.ref }}
-
-      - name: Resolve release tag
-        id: rel
-        shell: bash
-        env:
-          INPUT_TAG: ${{ inputs.tag_name }}
-          REF_NAME: ${{ github.ref_name }}
-          REF_PATH: ${{ github.ref }}
-        run: |
-          if [ -n "$INPUT_TAG" ]; then
-            echo "tag=$INPUT_TAG" >> "$GITHUB_OUTPUT"
-          elif [[ "$REF_PATH" == refs/tags/v* ]]; then
-            echo "tag=$REF_NAME" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=" >> "$GITHUB_OUTPUT"
-          fi
+          ref: ${{ needs.prepare.outputs.tag != '' && format('refs/tags/{0}', needs.prepare.outputs.tag) || github.ref }}
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -77,26 +151,110 @@ jobs:
         run: npm --prefix desktop ci --no-audit --no-fund
 
       - name: Sync desktop version from git tag
-        if: steps.rel.outputs.tag != ''
+        if: needs.prepare.outputs.tag != ''
         shell: bash
         env:
-          TAG_NAME: ${{ steps.rel.outputs.tag }}
+          TAG_NAME: ${{ needs.prepare.outputs.tag }}
         run: |
-          node -e "
-            const fs = require('node:fs');
-            const version = (process.env.TAG_NAME || '').replace(/^v/, '');
-            if (!/^\d+\.\d+\.\d+$/.test(version)) process.exit(0);
-            const pkgPath = 'desktop/package.json';
-            const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-            pkg.version = version;
-            fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
-            console.log('Synced desktop/package.json version to', version);
-          "
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const version = (process.env.TAG_NAME || '').replace(/^v/, '');
+          if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version)) {
+            process.exit(0);
+          }
+          const pkgPath = 'desktop/package.json';
+          const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+          pkg.version = version;
+          fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
+          console.log('Synced desktop/package.json version to', version);
+          EOF
 
       - name: Build Desktop Installers
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: ${{ matrix.distCmd }}
+
+      - name: Verify packaged app-bundle contents
+        shell: bash
+        env:
+          MIN_BUNDLES: ${{ matrix.minBundles }}
+        run: |
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const releaseDir = path.resolve('desktop/release');
+          const minBundles = Number(process.env.MIN_BUNDLES || '1');
+          const requiredFiles = [
+            'dist/server/index.mjs',
+            'dist/client/index.html',
+            'node_modules/@hono/node-server/package.json',
+            'node_modules/hono/package.json',
+            'node_modules/zod/package.json',
+          ];
+
+          function findAppBundles(dir, out) {
+            if (!fs.existsSync(dir)) return;
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (!entry.isDirectory()) continue;
+              const full = path.join(dir, entry.name);
+              if (entry.name === 'app-bundle') {
+                out.push(full);
+                continue;
+              }
+              if (entry.name === 'node_modules') continue;
+              findAppBundles(full, out);
+            }
+          }
+
+          const bundles = [];
+          findAppBundles(releaseDir, bundles);
+          if (bundles.length < minBundles) {
+            throw new Error(`Expected at least ${minBundles} packaged app-bundle(s) under ${releaseDir}, found ${bundles.length}.`);
+          }
+
+          for (const bundle of bundles) {
+            for (const rel of requiredFiles) {
+              const target = path.join(bundle, ...rel.split('/'));
+              if (!fs.existsSync(target)) {
+                throw new Error(`Missing required runtime file in packaged app-bundle: ${target}`);
+              }
+            }
+            console.log('Verified packaged app-bundle:', bundle);
+          }
+          EOF
+
+      - name: Generate SHA-256 checksums
+        shell: bash
+        env:
+          OS_LABEL: ${{ matrix.label }}
+        run: |
+          node - <<'EOF'
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const releaseDir = path.resolve('desktop/release');
+          const exts = new Set(['.exe', '.dmg', '.zip', '.appimage', '.deb']);
+          const files = fs
+            .readdirSync(releaseDir, { withFileTypes: true })
+            .filter((entry) => entry.isFile() && exts.has(path.extname(entry.name).toLowerCase()))
+            .map((entry) => entry.name)
+            .sort();
+
+          if (files.length === 0) {
+            throw new Error(`No installer files found in ${releaseDir} to checksum.`);
+          }
+
+          const lines = files.map((file) => {
+            const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(releaseDir, file))).digest('hex');
+            return `${hash}  ${file}`;
+          });
+
+          const outPath = path.join(releaseDir, `SHA256SUMS-${process.env.OS_LABEL}.txt`);
+          fs.writeFileSync(outPath, lines.join('\n') + '\n');
+          console.log('Wrote checksums:', outPath);
+          EOF
 
       - name: Upload installer artifacts
         uses: actions/upload-artifact@v7
@@ -108,26 +266,63 @@ jobs:
             desktop/release/*.zip
             desktop/release/*.AppImage
             desktop/release/*.deb
+            desktop/release/SHA256SUMS-*.txt
           if-no-files-found: error
 
   publish-release:
     name: Attach Installers to Release
-    needs: build-desktop
-    if: ${{ inputs.tag_name != '' || startsWith(github.ref, 'refs/tags/v') }}
+    needs: [prepare, build-desktop]
+    if: ${{ !cancelled() && needs.prepare.outputs.tag != '' && (needs.build-desktop.result == 'success' || needs.build-desktop.result == 'failure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - name: Download all OS installer artifacts
+      - name: Download available OS installer artifacts
         uses: actions/download-artifact@v8
+        continue-on-error: true
         with:
           pattern: ateliercv-*-installers
           merge-multiple: true
           path: release-assets
 
       - name: Attach installers to GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.tag_name || github.ref_name }}
-          files: release-assets/*
+        shell: bash
+        env:
+          TAG: ${{ needs.prepare.outputs.tag }}
+          BUILD_RESULT: ${{ needs.build-desktop.result }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          mkdir -p release-assets
+          files=(release-assets/*)
+
+          {
+            echo "## Desktop Installer Release Summary ($TAG)"
+            echo ""
+            echo "- Matrix build result: \`$BUILD_RESULT\`"
+            echo "- Downloaded asset files: ${#files[@]}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::All desktop builds failed; zero installers were produced for $TAG."
+            exit 1
+          fi
+
+          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+
+          {
+            echo ""
+            echo "### Uploaded assets"
+            for f in "${files[@]}"; do
+              echo "- \`$(basename "$f")\`"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$BUILD_RESULT" != "success" ]; then
+            echo "::error::One or more OS builds failed. Available installers were attached to $TAG; re-run the missing platform via workflow_dispatch or 'Re-run failed jobs'."
+            exit 1
+          fi

@@ -88,5 +88,9 @@ fs.writeFileSync(
 
 console.log('==> Installing runtime dependencies inside desktop/app-bundle...');
 const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-runOrThrow(npmCmd, ['install', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund'], bundleDir);
+runOrThrow(
+  npmCmd,
+  ['install', '--omit=dev', '--ignore-scripts', '--no-bin-links', '--no-audit', '--no-fund'],
+  bundleDir,
+);
 console.log('==> desktop/app-bundle ready.');
