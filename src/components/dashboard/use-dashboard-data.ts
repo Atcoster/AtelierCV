@@ -17,7 +17,8 @@ export function useDashboardData() {
   const [cvs, setCvs] = React.useState<CVDocument[]>([]);
   const [applications, setApplications] = React.useState<JobApplication[]>([]);
   const [applicationColumns, setApplicationColumns] = React.useState<ApplicationPipelineColumn[]>([]);
-  const [coverLettersCount, setCoverLettersCount] = React.useState(0);
+  const [coverLetters, setCoverLetters] = React.useState<CoverLetter[]>([]);
+  const [profile, setProfile] = React.useState<CareerProfile | null>(null);
   const [profileCompleteness, setProfileCompleteness] = React.useState(0);
   const [activeProfileName, setActiveProfileName] = React.useState('');
 
@@ -61,8 +62,8 @@ export function useDashboardData() {
         const lettersJson = (await lettersRes.json()) as
           | { coverLetters?: CoverLetter[] }
           | CoverLetter[];
-        setCoverLettersCount(
-          (Array.isArray(lettersJson) ? lettersJson : (lettersJson.coverLetters ?? [])).length,
+        setCoverLetters(
+          Array.isArray(lettersJson) ? lettersJson : (lettersJson.coverLetters ?? []),
         );
       }
 
@@ -72,6 +73,7 @@ export function useDashboardData() {
           profile?: CareerProfile;
           completenessScore?: number;
         };
+        setProfile(profJson.profile ?? null);
         setProfileCompleteness(
           profJson.record?.completenessScore ??
             profJson.completenessScore ??
@@ -109,15 +111,24 @@ export function useDashboardData() {
     (a) => a.status !== 'archived' && a.status !== 'rejected',
   ).length;
 
+  const interviewingCount = applications.filter(
+    (a) => a.status === 'interviewing' || a.status === 'screening',
+  ).length;
+  const offerCount = applications.filter((a) => a.status === 'offer').length;
+
   return {
     cvs,
     applications,
     applicationColumns,
-    coverLettersCount,
+    coverLetters,
+    coverLettersCount: coverLetters.length,
+    profile,
     profileCompleteness,
     activeProfileName,
     latestCvName,
     activeApplicationsCount,
+    interviewingCount,
+    offerCount,
     loading,
     loadError,
     loadDashboard,

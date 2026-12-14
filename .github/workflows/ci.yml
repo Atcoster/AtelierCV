@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, dev]
   push:
-    branches: [main, dev]
+    branches: ['**']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
@@ -36,6 +38,9 @@ jobs:
 
       - name: Lint
         run: pnpm run lint
+
+      - name: Commit Hygiene & Email Guard
+        run: node scripts/check-repo-hygiene.mjs --ci-commits
 
       - name: Typecheck
         run: pnpm run typecheck
@@ -56,6 +61,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Build Docker image
         run: docker build --tag atelier-cv:ci .

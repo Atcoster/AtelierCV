@@ -15,10 +15,12 @@ Thank you for your interest in contributing to **AtelierCV**! Whether you are fi
    git clone https://github.com/Atcoster/AtelierCV.git
    cd AtelierCV
    ```
-2. Install dependencies:
+2. Install dependencies and enable the local Git privacy hooks:
    ```bash
    pnpm install
+   pnpm run setup:hooks
    ```
+   The `.githooks/pre-commit` and `.githooks/pre-push` hooks block personal emails, LinkedIn profile URLs, API secrets, local OS home paths, `.env`/SQLite files, and PNG metadata chunks before anything can leave your machine.
 3. Configure local environment variables:
    ```bash
    cp .env.example .env.local
@@ -37,7 +39,8 @@ Thank you for your interest in contributing to **AtelierCV**! Whether you are fi
 | `pnpm typecheck` | Run TypeScript strict check (`tsc --noEmit`) |
 | `pnpm lint` | Run Oxlint + `<= 200`-line source file check + repository hygiene check |
 | `pnpm run check:lines` | Check that all non-test `src/**/*.ts(x)` files are `<= 200` physical lines |
-| `pnpm run check:hygiene` | Check tracked files for leaked credentials or local paths |
+| `pnpm run check:hygiene` | Block real emails, LinkedIn URLs, secrets, local paths, `.env`/DB files, and PNG metadata |
+| `pnpm run setup:hooks` | Enable `.githooks/` pre-commit & pre-push privacy guards |
 | `pnpm test` | Run Vitest unit & integration test suites (`vp test run`) |
 | `pnpm run test:coverage` | Run tests with V8 coverage report |
 | `pnpm build` | Build client bundle (`dist/client`) and Hono server (`dist/server/index.mjs`) |

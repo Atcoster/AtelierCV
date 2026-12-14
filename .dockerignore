@@ -11,6 +11,14 @@ tests
 .env
 .env.*
 !.env.example
+.hygiene-blocklist*.local
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+desktop
+.githooks
 data
 *.db
 *.db-wal

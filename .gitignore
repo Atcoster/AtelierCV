@@ -12,9 +12,12 @@ build/
 # Local environment & hygiene files (never commit real secrets)
 .env*
 !.env.example
-.hygiene-blocklist.local
+.hygiene-blocklist*.local
+secrets.json
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Local SQLite databases & uploaded user files
 data/

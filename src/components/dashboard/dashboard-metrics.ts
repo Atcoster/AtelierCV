@@ -1,4 +1,5 @@
-import type { ApplicationPipelineColumn, CVDocument, JobApplication } from '@/types';
+import { LOCALE_META, type AppLocale } from '@/lib/i18n';
+import type { ApplicationPipelineColumn, CoverLetter, CVDocument, JobApplication } from '@/types';
 import { APPLICATION_STATUS_META } from './formatters';
 
 export interface PipelineChartDatum {
@@ -7,18 +8,26 @@ export interface PipelineChartDatum {
   labelKey?: string | null;
   count: number;
   pctOfMax: number;
+  color: string;
 }
 
 export interface AtsScoreDatum {
   id: string;
   title: string;
   score: number;
+  passedChecks?: number;
+  totalChecks?: number;
+  quantifiedPct?: number;
+  keywordCoveragePct?: number;
 }
 
 export interface WeeklyActivityDatum {
   key: string;
   shortDate: string;
   count: number;
+  cvsCount: number;
+  appsCount: number;
+  lettersCount: number;
   pctOfMax: number;
   isCurrent: boolean;
 }
@@ -29,6 +38,14 @@ const DEFAULT_STAGES: Array<{ id: string; label: string; labelKey: string }> = [
   { id: 'interviewing', label: 'Interviewing', labelKey: 'applications.statusInterviewing' },
   { id: 'offer', label: 'Offer', labelKey: 'applications.statusOffer' },
 ];
+
+function resolveStageColor(stageId: string): string {
+  if (stageId === 'saved' || stageId === 'tailoring') return 'var(--ink-muted)';
+  if (stageId === 'applied' || stageId === 'screening') return 'var(--semantic-info)';
+  if (stageId === 'interviewing') return 'var(--semantic-warning)';
+  if (stageId === 'offer') return 'var(--semantic-success)';
+  return 'var(--accent)';
+}
 
 /** Aggregates real job applications across active pipeline stages. */
 export function buildPipelineSeries(
@@ -63,6 +80,7 @@ export function buildPipelineSeries(
       labelKey: stage.labelKey,
       count,
       pctOfMax: Math.round((count / maxCount) * 100),
+      color: resolveStageColor(stage.id),
     };
   });
 }
@@ -75,11 +93,25 @@ export function buildAtsScoreSeries(cvs: CVDocument[]): {
   const scored = cvs
     .filter((cv) => typeof cv.atsReport?.score === 'number')
     .slice(0, 6)
-    .map((cv) => ({
-      id: cv.id,
-      title: cv.title,
-      score: Math.max(0, Math.min(100, Math.round(cv.atsReport!.score))),
-    }));
+    .map((cv) => {
+      const report = cv.atsReport!;
+      const metrics = report.contentMetrics;
+      return {
+        id: cv.id,
+        title: cv.title,
+        score: Math.max(0, Math.min(100, Math.round(report.score))),
+        passedChecks: metrics?.passedChecks,
+        totalChecks: metrics?.totalChecks,
+        quantifiedPct:
+          typeof metrics?.quantifiedBulletPercent === 'number'
+            ? Math.round(metrics.quantifiedBulletPercent)
+            : undefined,
+        keywordCoveragePct:
+          typeof report.keywordCoveragePercent === 'number'
+            ? Math.round(report.keywordCoveragePercent)
+            : undefined,
+      };
+    });
 
   if (scored.length === 0) {
     return { items: [], averageScore: null };
@@ -91,43 +123,53 @@ export function buildAtsScoreSeries(cvs: CVDocument[]): {
   };
 }
 
-/** Buckets real CV updates and job applications across the last 8 weeks. */
+/** Buckets real CV updates, applications, and cover letters across the last 8 weeks. */
 export function buildWeeklyActivitySeries(
   cvs: CVDocument[],
   applications: JobApplication[],
   now = new Date(),
+  coverLetters: CoverLetter[] = [],
+  locale: AppLocale = 'en',
 ): { weeks: WeeklyActivityDatum[]; totalRecentActions: number } {
   const msPerWeek = 7 * 24 * 60 * 60 * 1000;
   const endTs = now.getTime();
-  const buckets = new Array<number>(8).fill(0);
+  const cvsBuckets = new Array<number>(8).fill(0);
+  const appsBuckets = new Array<number>(8).fill(0);
+  const lettersBuckets = new Array<number>(8).fill(0);
 
-  const pushTimestamp = (iso?: string | null) => {
+  const pushTimestamp = (target: number[], iso?: string | null) => {
     if (!iso) return;
     const ts = new Date(iso).getTime();
     if (Number.isNaN(ts) || ts > endTs) return;
     const weeksAgo = Math.floor((endTs - ts) / msPerWeek);
     if (weeksAgo >= 0 && weeksAgo < 8) {
       const idx = 7 - weeksAgo;
-      buckets[idx] = (buckets[idx] ?? 0) + 1;
+      target[idx] = (target[idx] ?? 0) + 1;
     }
   };
 
-  for (const cv of cvs) pushTimestamp(cv.updatedAt || cv.createdAt);
-  for (const app of applications) pushTimestamp(app.appliedAt || app.updatedAt || app.createdAt);
+  for (const cv of cvs) pushTimestamp(cvsBuckets, cv.updatedAt || cv.createdAt);
+  for (const app of applications) pushTimestamp(appsBuckets, app.appliedAt || app.updatedAt || app.createdAt);
+  for (const letter of coverLetters) pushTimestamp(lettersBuckets, letter.updatedAt || letter.createdAt);
 
-  const maxCount = Math.max(1, ...buckets);
-  const totalRecentActions = buckets.reduce((acc, n) => acc + n, 0);
-  const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+  const totals = cvsBuckets.map((c, idx) => c + (appsBuckets[idx] ?? 0) + (lettersBuckets[idx] ?? 0));
+  const maxCount = Math.max(1, ...totals);
+  const totalRecentActions = totals.reduce((acc, n) => acc + n, 0);
+  const bcp47 = LOCALE_META[locale]?.bcp47 ?? 'en-US';
+  const fmt = new Intl.DateTimeFormat(bcp47, { day: 'numeric', month: 'short' });
 
   return {
     totalRecentActions,
-    weeks: buckets.map((count, idx) => {
+    weeks: totals.map((count, idx) => {
       const weeksBack = 7 - idx;
       const bucketDate = new Date(endTs - weeksBack * msPerWeek);
       return {
         key: `w-${idx}`,
         shortDate: fmt.format(bucketDate),
         count,
+        cvsCount: cvsBuckets[idx] ?? 0,
+        appsCount: appsBuckets[idx] ?? 0,
+        lettersCount: lettersBuckets[idx] ?? 0,
         pctOfMax: Math.round((count / maxCount) * 100),
         isCurrent: idx === 7,
       };

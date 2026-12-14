@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+exec node scripts/check-repo-hygiene.mjs --staged --check-git-email

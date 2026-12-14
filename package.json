@@ -41,6 +41,8 @@
     "check": "vp check && node scripts/check-file-lines.mjs && node scripts/check-repo-hygiene.mjs",
     "check:lines": "node scripts/check-file-lines.mjs",
     "check:hygiene": "node scripts/check-repo-hygiene.mjs",
+    "setup:hooks": "node scripts/setup-hooks.mjs",
+    "prepare": "node scripts/setup-hooks.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vp test run",
     "test:coverage": "vp test run --coverage",

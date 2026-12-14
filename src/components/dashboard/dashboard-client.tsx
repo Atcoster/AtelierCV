@@ -1,13 +1,14 @@
 import * as React from 'react';
-import { Link, useNavigate } from 'react-router';
-import { Briefcase, FilePlus2, FileText, Mail } from 'lucide-react';
+import { useNavigate } from 'react-router';
+import { FilePlus2, UserCheck } from 'lucide-react';
 import { Button, ErrorBanner, Skeleton } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
 import {
   DashboardActivityChart,
   DashboardAtsChart,
+  DashboardKpiStrip,
   DashboardPipelineChart,
-  ProfileReadinessRing,
+  DashboardProfileRadar,
 } from './dashboard-charts';
 import {
   buildAtsScoreSeries,
@@ -26,16 +27,20 @@ interface DashboardClientProps {
 
 export function DashboardClient({ userName, isDemo = false }: DashboardClientProps) {
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const {
     cvs,
     applications,
     applicationColumns,
+    coverLetters,
     coverLettersCount,
+    profile,
     profileCompleteness,
     activeProfileName,
     latestCvName,
     activeApplicationsCount,
+    interviewingCount,
+    offerCount,
     loading,
     loadError,
     loadDashboard,
@@ -47,8 +52,8 @@ export function DashboardClient({ userName, isDemo = false }: DashboardClientPro
   );
   const atsSeries = React.useMemo(() => buildAtsScoreSeries(cvs), [cvs]);
   const weeklyActivity = React.useMemo(
-    () => buildWeeklyActivitySeries(cvs, applications),
-    [cvs, applications],
+    () => buildWeeklyActivitySeries(cvs, applications, undefined, coverLetters, locale),
+    [cvs, applications, coverLetters, locale],
   );
 
   if (loading) {
@@ -58,11 +63,16 @@ export function DashboardClient({ userName, isDemo = false }: DashboardClientPro
           <Skeleton className="h-8 w-64" />
           <Skeleton className="h-9 w-40" />
         </div>
-        <Skeleton className="h-16 w-full" rounded="lg" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-52 w-full" rounded="lg" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-24 w-full" rounded="lg" />
           ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <Skeleton className="h-64 w-full lg:col-span-7" rounded="lg" />
+          <Skeleton className="h-64 w-full lg:col-span-5" rounded="lg" />
+          <Skeleton className="h-60 w-full lg:col-span-6" rounded="lg" />
+          <Skeleton className="h-60 w-full lg:col-span-6" rounded="lg" />
         </div>
       </div>
     );
@@ -87,12 +97,6 @@ export function DashboardClient({ userName, isDemo = false }: DashboardClientPro
     isDemo,
   });
 
-  const statLinks = [
-    { to: '/cvs', icon: FileText, label: t('dashboard.totalCvs'), value: cvs.length },
-    { to: '/applications', icon: Briefcase, label: t('dashboard.statApplications'), value: activeApplicationsCount },
-    { to: '/cover-letters', icon: Mail, label: t('dashboard.statCoverLetters'), value: coverLettersCount },
-  ];
-
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-3">
@@ -107,67 +111,64 @@ export function DashboardClient({ userName, isDemo = false }: DashboardClientPro
           </p>
         </div>
 
-        <Button
-          variant="primary"
-          size="md"
-          className="shrink-0 self-start sm:self-center"
-          onClick={() => navigate('/create')}
-          leftIcon={<FilePlus2 className="h-4 w-4" aria-hidden="true" />}
-        >
-          {t('dashboard.quickCreate')}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
+          <Button
+            variant="outline"
+            size="md"
+            onClick={() => navigate('/profile')}
+            leftIcon={<UserCheck className="h-4 w-4" aria-hidden="true" />}
+          >
+            {t('dashboard.quickProfile')}
+          </Button>
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => navigate('/create')}
+            leftIcon={<FilePlus2 className="h-4 w-4" aria-hidden="true" />}
+          >
+            {t('dashboard.quickCreate')}
+          </Button>
+        </div>
       </div>
 
-      <section
-        aria-label={t('dashboard.metricsAria')}
-        className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-tile)] px-4 py-3 flex flex-wrap items-center justify-between gap-4"
-      >
-        <Link
-          to="/profile"
-          className="flex items-center gap-3 rounded-lg pr-2 py-0.5 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-        >
-          <ProfileReadinessRing pct={profileCompleteness} />
-          <div>
-            <p className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
-              {t('dashboard.statProfile')}
-            </p>
-            <p className="text-[12px] text-[var(--ink-secondary)]">
-              {t('dashboard.quickProfile')}
-            </p>
-          </div>
-        </Link>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {statLinks.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-tray)] px-3 py-1.5 min-h-[40px] sm:min-h-[34px] text-[12.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-              >
-                <Icon className="h-3.5 w-3.5 text-[var(--accent-fg)] shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
-                <span className="font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
-                  {item.value}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      <DashboardKpiStrip
+        profile={profile}
+        profileCompleteness={profileCompleteness}
+        cvsCount={cvs.length}
+        averageAtsScore={atsSeries.averageScore}
+        activeApplicationsCount={activeApplicationsCount}
+        interviewingCount={interviewingCount}
+        offerCount={offerCount}
+        coverLettersCount={coverLettersCount}
+      />
 
       {cvs.length === 0 && applications.length === 0 && (
         <FirstRunPanel hasSavedProfile={profileCompleteness > 0} />
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-        <DashboardPipelineChart series={pipelineSeries} totalCount={applications.length} />
-        <DashboardAtsChart items={atsSeries.items} averageScore={atsSeries.averageScore} />
-        <DashboardActivityChart
-          weeks={weeklyActivity.weeks}
-          totalActions={weeklyActivity.totalRecentActions}
-        />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div className="min-w-0 lg:col-span-7 flex flex-col [&>*]:flex-1">
+          <DashboardActivityChart weeks={weeklyActivity.weeks} />
+        </div>
+        <div className="min-w-0 lg:col-span-5 flex flex-col [&>*]:flex-1">
+          <DashboardAtsChart
+            items={atsSeries.items}
+            averageScore={atsSeries.averageScore}
+            cvs={cvs}
+          />
+        </div>
+        <div className="min-w-0 lg:col-span-6 flex flex-col [&>*]:flex-1">
+          <DashboardPipelineChart
+            series={pipelineSeries}
+            totalCount={applications.length}
+          />
+        </div>
+        <div className="min-w-0 lg:col-span-6 flex flex-col [&>*]:flex-1">
+          <DashboardProfileRadar
+            profile={profile}
+            profileCompleteness={profileCompleteness}
+          />
+        </div>
       </div>
 
       <DashboardRecentPanel
