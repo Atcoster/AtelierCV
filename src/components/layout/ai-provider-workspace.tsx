@@ -106,10 +106,10 @@ export function AiProviderWorkspace({
                   isSelected ? 'border-[var(--accent)] bg-[var(--accent-tint)]/60' : 'border-[var(--border-hairline)] bg-[var(--bg-tile)] hover:border-[var(--border-strong)]',
                 )}
               >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                  <span className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-semibold text-[var(--ink-primary)]">
                     <CardIcon className={cn('h-3.5 w-3.5 shrink-0', card.id === 'deterministic' ? 'text-[var(--ink-secondary)]' : 'text-[var(--accent-fg)]')} aria-hidden="true" />
-                    {card.name}
+                    <span className="truncate">{card.name}</span>
                   </span>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {isActive && <Badge tone="success">{t('aiBrain.badgeActive')}</Badge>}

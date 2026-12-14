@@ -21,6 +21,7 @@ export function PaletteSwatchButton({
   return (
     <button
       type="button"
+      data-touch-compact=""
       disabled={disabled}
       title={title}
       aria-label={ariaLabel}

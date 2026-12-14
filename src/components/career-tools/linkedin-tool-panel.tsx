@@ -114,7 +114,7 @@ export function LinkedInToolPanel({ context, outputLocale, tone }: LinkedInToolP
           </div>
         </form>
         <p className="sr-only" aria-live="polite">{running ? t('tools.linkedinRunning') : ''}</p>
-        {error && <ErrorBanner message={error} />}
+        {error && <ErrorBanner message={error} onRetry={() => void runLinkedIn(targetRole, true)} retryLabel={t('common.retry')} />}
       </Card>
 
       {result && (

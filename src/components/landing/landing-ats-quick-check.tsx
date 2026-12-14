@@ -109,7 +109,7 @@ export function LandingAtsQuickCheck() {
               value={rawText}
               onChange={(e) => setRawText(e.target.value)}
               placeholder={t('landing.quickCheckTextPlaceholder')}
-              className="font-mono-tabular text-[12.5px]"
+              className="font-mono-tabular text-[16px] sm:text-[12.5px]"
             />
             <div className="flex flex-wrap items-center gap-2">
               <input

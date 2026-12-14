@@ -105,7 +105,7 @@ export function SettingsPrivacyAndDataSection() {
             <p className="mt-1 text-[13px] text-[var(--ink-secondary)]">{t('settings.exportAllDesc')}</p>
           </div>
           <div>
-            <Button variant="outline" loading={exporting} onClick={handleExportAll} leftIcon={<Download className="h-4 w-4" aria-hidden="true" />}>
+            <Button variant="outline" className="w-full sm:w-auto whitespace-normal text-center" loading={exporting} onClick={handleExportAll} leftIcon={<Download className="h-4 w-4" aria-hidden="true" />}>
               {t('settings.exportAllJson')}
             </Button>
           </div>
@@ -119,6 +119,7 @@ export function SettingsPrivacyAndDataSection() {
           <div>
             <Button
               variant="danger"
+              className="w-full sm:w-auto whitespace-normal text-center"
               onClick={() => { setDeleteConfirmText(''); setDeleteDialogOpen(true); }}
               leftIcon={
                 isLocalMode

@@ -91,7 +91,7 @@ export function QualityTargetBar({
         </div>
       </div>
 
-      {error && <ErrorBanner message={error} />}
+      {error && <ErrorBanner message={error} onRetry={onReaudit} retryLabel={t('common.retry')} />}
     </Card>
   );
 }

@@ -75,13 +75,13 @@ export function TemplateCompareColumn({
       </div>
 
       <dl className="flex-1 min-w-0 space-y-2 p-3.5 text-[12.5px]">
-        <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
           <dt className="text-[var(--ink-muted)] shrink-0">{copy.atsTierLabel}</dt>
           <dd className="shrink-0">
             <AtsBadge compatibility={template.atsCompatibility} />
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
           <dt className="text-[var(--ink-muted)] shrink-0">{copy.columnsLabel}</dt>
           <dd className="font-medium tabular-nums text-right shrink-0">
             {template.defaultDesign.layout.columns === 2
@@ -89,13 +89,13 @@ export function TemplateCompareColumn({
               : '1'}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
           <dt className="text-[var(--ink-muted)] shrink-0">{copy.fontsLabel}</dt>
           <dd className="min-w-0 truncate font-medium text-right" title={fontPairText}>
             {fontPairText}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
           <dt className="text-[var(--ink-muted)] shrink-0">{copy.photoSupportLabel}</dt>
           <dd className="min-w-0 truncate font-medium text-right">
             {template.supportsPhoto

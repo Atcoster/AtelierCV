@@ -30,7 +30,7 @@ export function CanvasViewPopover({
     <div
       role="dialog"
       aria-label={t('editor.viewOptionsAria')}
-      className="no-print absolute bottom-full right-0 mb-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3 shadow-[var(--shadow-elevated)] space-y-2.5"
+      className="no-print absolute bottom-full right-0 mb-2 w-64 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3 shadow-[var(--shadow-elevated)] space-y-2.5"
     >
       <Select
         label={t('editor.paperSizeAria')}
@@ -38,7 +38,7 @@ export function CanvasViewPopover({
         onChange={(e) =>
           onDesignChange(updatePaperFormat(design, e.target.value as PaperFormat))
         }
-        className="min-h-[32px] text-[12px]"
+        className="min-h-[44px] sm:min-h-[32px] text-[16px] sm:text-[12px]"
         options={[
           { value: 'A4', label: t('editor.paperA4') },
           { value: 'Letter', label: t('editor.paperLetter') },
@@ -63,7 +63,7 @@ export function CanvasViewPopover({
                 },
               })
             }
-            className="w-16 rounded-md border border-[var(--border-strong)] bg-[var(--bg-tile)] px-2 py-1 text-[12px]"
+            className="w-20 min-h-[44px] sm:min-h-[32px] sm:w-16 rounded-md border border-[var(--border-strong)] bg-[var(--bg-tile)] px-2 py-1 text-[16px] sm:text-[12px]"
           />
           <span className="text-[var(--ink-muted)]">&times;</span>
           <input
@@ -81,7 +81,7 @@ export function CanvasViewPopover({
                 },
               })
             }
-            className="w-16 rounded-md border border-[var(--border-strong)] bg-[var(--bg-tile)] px-2 py-1 text-[12px]"
+            className="w-20 min-h-[44px] sm:min-h-[32px] sm:w-16 rounded-md border border-[var(--border-strong)] bg-[var(--bg-tile)] px-2 py-1 text-[16px] sm:text-[12px]"
           />
           <span className="text-[var(--ink-muted)]">mm</span>
         </div>
@@ -96,7 +96,7 @@ export function CanvasViewPopover({
             documentLocale: e.target.value as AppLocale,
           })
         }
-        className="min-h-[32px] text-[12px]"
+        className="min-h-[44px] sm:min-h-[32px] text-[16px] sm:text-[12px]"
         options={SUPPORTED_LOCALES.map((loc) => ({
           value: loc,
           label: `${LOCALE_META[loc].code} · ${LOCALE_META[loc].nativeName}`,

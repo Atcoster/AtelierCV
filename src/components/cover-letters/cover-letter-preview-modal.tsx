@@ -129,7 +129,7 @@ export function CoverLetterPreviewModal({
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
         <div
           ref={stageRef}
-          className="min-w-0 w-full overflow-x-hidden overflow-y-auto max-h-[72vh] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-desk)] p-4 sm:p-6"
+          className="min-w-0 w-full overflow-x-hidden lg:overflow-y-auto lg:max-h-[70dvh] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-desk)] p-4 sm:p-6"
         >
           <div className="flex w-full min-w-0 justify-center items-start">
             <div className="shrink-0">

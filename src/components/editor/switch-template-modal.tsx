@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Check, Search, Sparkles } from 'lucide-react';
-import { CVDocumentRenderer } from '@/components/cv-renderer';
+import { Check, Layers, Search } from 'lucide-react';
+import { ScaledCVPreview } from '@/components/templates/scaled-cv-preview';
 import { filterBuiltInTemplates } from '@/components/templates/gallery-filters';
 import { CATEGORY_MESSAGE_KEY, getLocalizedJobRole, getLocalizedTemplateTagline } from '@/components/templates/template-i18n';
 import { Badge, Button, Dialog, EmptyState, Input, Select } from '@/components/ui';
@@ -82,7 +82,7 @@ export function SwitchTemplateModal({ open, onClose, profile, currentDesign, onS
   return (
     <Dialog open={open} onClose={onClose} size="xl" title={t('editor.switchModalTitle')} description={t('editor.switchModalDesc')} footer={<Button variant="outline" onClick={onClose}>{t('common.cancel')}</Button>}>
       <div className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px_200px] gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_170px_190px] gap-3">
           <Input aria-label={t('editor.switchSearchAria')} placeholder={t('editor.switchSearchPlaceholder')} leftAddon={<Search className="h-4 w-4" aria-hidden="true" />} value={search} onChange={(e) => setSearch(e.target.value)} />
           <Select aria-label={t('editor.switchCategoryAria')} value={category} onChange={(e) => setCategory(e.target.value as 'all' | TemplateCategory)} options={TEMPLATE_CATEGORIES.map((c) => ({ value: c.id, label: t(CATEGORY_MESSAGE_KEY[c.id as 'all' | TemplateCategory] ?? 'templates.categoryAll') }))} />
           <Select aria-label={t('editor.switchRoleAria')} value={jobRole} onChange={(e) => setJobRole(e.target.value)} options={jobRoleOptions} />
@@ -91,7 +91,7 @@ export function SwitchTemplateModal({ open, onClose, profile, currentDesign, onS
         {cardItems.length === 0 ? (
           <EmptyState icon={<Search className="h-5 w-5" aria-hidden="true" />} title={t('editor.switchEmptyTitle')} description={t('editor.switchEmptyDesc')} action={<Button variant="outline" size="sm" onClick={() => { setSearch(''); setCategory('all'); setJobRole('all'); }}>{t('editor.switchResetFilters')}</Button>} />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[56dvh] overflow-y-auto pr-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:max-h-[56dvh] sm:overflow-y-auto pr-1">
             {cardItems.map((item) => (
               <button
                 key={item.id}
@@ -103,17 +103,15 @@ export function SwitchTemplateModal({ open, onClose, profile, currentDesign, onS
                 )}
               >
                 <div className="w-full aspect-[210/297] overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-desk)] p-2.5 flex items-start justify-center">
-                  <div inert className="pointer-events-none select-none shadow-sm">
-                    <CVDocumentRenderer profile={profile} design={item.previewDesign} scale={0.28} asPreview clipToSinglePage />
-                  </div>
+                  <ScaledCVPreview profile={profile} design={item.previewDesign} className="atelier-paper-elevation w-full" />
                 </div>
                 <div className="p-3 space-y-1 w-full">
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate text-[13.5px] font-semibold text-[var(--ink-primary)]">{item.name}</span>
                     {item.isCurrent ? (
-                      <Badge tone="accent"><Check className="h-3 w-3" aria-hidden="true" />{t('editor.switchActiveBadge')}</Badge>
+                      <Badge tone="accent" className="shrink-0"><Check className="h-3 w-3" aria-hidden="true" />{t('editor.switchActiveBadge')}</Badge>
                     ) : (
-                      <Badge tone={item.isCustom ? 'accent' : 'neutral'}>{item.isCustom && <Sparkles className="h-3 w-3" aria-hidden="true" />}{item.badgeLabel}</Badge>
+                      <Badge tone={item.isCustom ? 'accent' : 'neutral'} className="shrink-0">{item.isCustom && <Layers className="h-3 w-3" aria-hidden="true" />}{item.badgeLabel}</Badge>
                     )}
                   </div>
                   <p className="text-[12px] text-[var(--ink-secondary)] line-clamp-2">{item.tagline}</p>

@@ -19,14 +19,15 @@ export function WizardProjectsSection({ profile, onChange }: WizardProjectsSecti
     <div className="space-y-4">
       {profile.projects.map((proj) => (
         <Card key={proj.id} surface="tray" padding="md" className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <Input
-              label={t('profile.fieldProjectName')}
-              placeholder={t('create.wizardProjectNamePlaceholder')}
-              value={proj.name}
-              onChange={(e) => updateProj(proj.id, { name: e.target.value })}
-              className="min-w-[200px]"
-            />
+          <div className="flex flex-wrap sm:flex-nowrap items-end justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <Input
+                label={t('profile.fieldProjectName')}
+                placeholder={t('create.wizardProjectNamePlaceholder')}
+                value={proj.name}
+                onChange={(e) => updateProj(proj.id, { name: e.target.value })}
+              />
+            </div>
             <Button
               variant="ghost"
               size="sm"

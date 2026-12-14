@@ -49,7 +49,7 @@ export function ToolbarTitleSection({
 
   return (
     <div className="flex items-center gap-2 min-w-0 flex-1">
-      <Tooltip content={t('editor.backToCvs')}>
+      <Tooltip content={t('editor.backToCvs')} side="bottom" align="left">
         <Link
           to="/cvs"
           aria-label={t('editor.backToCvs')}
@@ -84,7 +84,7 @@ export function ToolbarTitleSection({
               type="button"
               onClick={() => setEditingTitle(true)}
               title={`${title}${contextSuffix}`}
-              className="flex items-center max-w-full rounded-md px-1.5 py-0.5 min-h-[40px] sm:min-h-0 text-left hover:bg-[var(--bg-tile)] truncate"
+              className="flex items-center max-w-full rounded-md px-1.5 py-0.5 min-h-[44px] sm:min-h-0 text-left hover:bg-[var(--bg-tile)] truncate"
             >
               <span className="truncate">{title}</span>
             </button>

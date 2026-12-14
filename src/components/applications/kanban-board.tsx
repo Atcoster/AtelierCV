@@ -72,7 +72,7 @@ export function KanbanBoard({
   }, [filteredApplications, sortedColumns]);
 
   return (
-    <div className="flex gap-4 overflow-x-auto pb-4 items-start snap-x snap-mandatory sm:snap-none">
+    <div className="flex gap-4 overflow-x-auto overscroll-x-contain pb-4 items-start snap-x snap-mandatory sm:snap-none">
       {sortedColumns.map((col) => {
         const colTitle = getColumnDisplayLabel(col, t);
         const colItems = itemsByColumn.get(col.id) ?? [];
@@ -91,7 +91,7 @@ export function KanbanBoard({
             }}
             onDrop={(e) => onColumnDrop(e, col.id)}
             className={cn(
-              'w-[min(310px,calc(100vw-2.5rem))] sm:w-[328px] shrink-0 snap-start rounded-xl border p-3 space-y-3 min-h-[320px] transition-colors duration-150',
+              'w-[min(310px,calc(100vw-3.5rem))] sm:w-[328px] shrink-0 snap-start rounded-xl border p-3 space-y-3 min-h-[320px] transition-colors duration-150',
               isDropTarget
                 ? 'border-[var(--accent)] bg-[var(--accent-tint)]/45 ring-2 ring-[var(--accent)]/25'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-tray)]',

@@ -33,12 +33,17 @@
 
 ## Screenshots
 
-<p align="center">
-  <strong>Studio Dashboard — Recharts Analytics & Career Readiness (Archival Light)</strong><br /><br />
-  <img src="docs/screenshots/dashboard-light.png" alt="AtelierCV Studio Dashboard in Archival Light mode showing Recharts analytics" width="100%" />
-</p>
-
 <table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Studio Dashboard — Recharts 3 Analytics (Archival Light)</strong><br /><br />
+      <img src="docs/screenshots/dashboard-light.png" alt="AtelierCV Studio Dashboard in Archival Light mode showing Recharts 3 analytics" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Studio Dashboard — Botanical Slate Dark</strong><br /><br />
+      <img src="docs/screenshots/dashboard-dark.png" alt="AtelierCV Studio Dashboard in Botanical Slate Dark mode showing Recharts 3 analytics" width="100%" />
+    </td>
+  </tr>
   <tr>
     <td width="50%" align="center">
       <strong>Live Split-Screen Editor (Botanical Slate Dark)</strong><br /><br />
@@ -67,7 +72,7 @@
   - **Multi-Image Fusion (2–4 Images):** Upload 2–4 reference CV images to synthesize one unified template combining the strongest structural geometry, harmonious palette, and micro-widgets (supported in both offline deterministic mode and Active Vision AI).
   - **Hybrid Active-AI-First + Deep Visual Polish (AI):** Uses your active local LLM (e.g., Ollama multimodal) or cloud Vision AI when configured—falling back seamlessly to the local engine—and refines layout/palette via hermetic Playwright calibration (`/print/template-preview/:token`) guarded by a monotonic ratchet.
 - **Data-Driven Studio Dashboard & Mobile-First Responsive Editor**
-  - Clean 6-section studio navigation (`Dashboard`, `My CVs`, `Templates`, `Career Profile`, `Cover Letters`, `Applications`) with real **Recharts** analytics (Profile Readiness ring, Application Pipeline, ATS Score benchmark chart, and 8-week activity area chart).
+  - Clean 6-section studio navigation (`Dashboard`, `My CVs`, `Templates`, `Career Profile`, `Cover Letters`, `Applications`) with real **Recharts 3** analytics (Profile Readiness radial gauge, Studio Activity stacked `ComposedChart`, ATS Health gauge & CV comparison, Application Pipeline, and 5-pillar Profile Strength Radar), scaled A4 thumbnails, and 1-click PDF export.
   - Live split-screen CV editor with real-time pagination, drag/reorder sections, typography/margins/colors/photo framing controls, per-document language toggle & AI translation, a 27-point ATS & quality check, immutable CV version snapshots with one-click restore, and `@container`-responsive mobile-first + `44×44px` coarse-pointer touch ergonomics.
 - **Multi-Person Career Profiles (15 Sections) & Cross-Browser LinkedIn Clipper (Deep Capture)**
   - Manage multiple distinct person Career Profiles per account from the bottom-left sidebar switcher (switch, create, or delete profiles cleanly, with `cv_documents.profile_id` linking).
@@ -91,7 +96,7 @@
   - **Installable PWA:** Install directly from Chrome, Edge, Brave, Arc, or macOS Safari (*Add to Dock*) via `manifest.webmanifest` and a privacy-safe shell Service Worker (`public/sw.js`) that never caches `/api/*` or `/print/*`.
   - **Desktop App (`desktop/`):** Packaged Electron desktop studio for **Windows (`.exe` + portable)**, **macOS (`arm64` + `x64` `.dmg`)**, and **Linux (`.AppImage` + `.deb`)** with built-in Chromium PDF printing, OS user-data SQLite storage, auto-generated local secrets, and automated builds via [`.github/workflows/release-desktop.yml`](.github/workflows/release-desktop.yml). See [docs/DESKTOP_AND_PWA.md](docs/DESKTOP_AND_PWA.md).
 - **5-Language Internationalization (`en`, `es`, `nl`, `de`, `fr`)**
-  - Full UI, document headings, localized dates/proficiencies, sample profiles, and exports across English, Spanish, Dutch, German, and French (across 6 domain JSON files / 21 namespaces).
+  - Full UI, document headings, localized dates/proficiencies, sample profiles, and exports across English, Spanish, Dutch, German, and French (across 6 domain JSON files / 22 namespaces).
 - **Local-First & Privacy-Preserving**
   - Opens straight into your local Studio Dashboard with zero login required by default (`AUTH_MODE=local`), or switches to full multi-user email/password accounts with one environment variable (`AUTH_MODE=accounts`).
   - Built on Node's native `node:sqlite` (`WAL` mode, 13 tables, 9 versioned migrations), 32 offline bundled `@fontsource` font packages (zero external font CDN requests), scrypt password hashing, and HTTP-only signed session cookies.
@@ -225,7 +230,8 @@ Copy [`.env.example`](.env.example) to `.env.local` (development) or `.env` (Doc
 | `pnpm lint` | Runs Oxlint + `<= 200`-line check + repository hygiene check |
 | `pnpm check` | Runs lint + line-cap + repository hygiene checks (`vp check`) |
 | `pnpm run check:lines` | Verifies every non-test `src/**/*.ts(x)` file is `<= 200` physical lines |
-| `pnpm run check:hygiene` | Scans tracked project files for leaked credentials or local machine paths |
+| `pnpm run check:hygiene` | Blocks real emails, LinkedIn URLs, secrets, local paths, private files, and image metadata |
+| `pnpm run setup:hooks` | Configures `.githooks/` pre-commit & pre-push privacy guards automatically |
 | `pnpm test` | Executes all Vitest unit and integration suites (`vp test run`) |
 | `pnpm run test:coverage` | Runs Vitest with V8 coverage reporting |
 | `pnpm run audit` | Runs `pnpm audit --audit-level=high` |

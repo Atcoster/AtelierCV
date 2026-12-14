@@ -186,7 +186,7 @@ CREATE TABLE IF NOT EXISTS user_settings (
   local_llm_preset TEXT NOT NULL DEFAULT 'ollama',
   local_llm_base_url TEXT NOT NULL DEFAULT 'http://localhost:11434',
   local_llm_model TEXT NOT NULL DEFAULT '',
-  local_llm_fast_mode BOOLEAN NOT NULL DEFAULT false,
+  local_llm_fast_mode INTEGER NOT NULL DEFAULT 0,
   encrypted_openai_key TEXT,
   encrypted_anthropic_key TEXT,
   encrypted_gemini_key TEXT,

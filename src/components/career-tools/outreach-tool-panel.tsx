@@ -49,8 +49,8 @@ export function OutreachToolPanel({ context, outputLocale, tone }: OutreachToolP
     setScenario(resolveScenarioForStatus(found.status));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (running) return;
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -137,7 +137,13 @@ export function OutreachToolPanel({ context, outputLocale, tone }: OutreachToolP
             {notesOpen && <div className="mt-1.5"><Textarea label={t('tools.outreachNotesLabel')} rows={2} placeholder={t('tools.outreachNotesPlaceholder')} value={contextNotes} onChange={(e) => setContextNotes(e.target.value)} /></div>}
           </div>
           <p className="sr-only" aria-live="polite">{running ? t('tools.running') : ''}</p>
-          {error && <ErrorBanner message={error} />}
+          {error && (
+            <ErrorBanner
+              message={error}
+              onRetry={() => void handleSubmit()}
+              retryLabel={t('common.retry')}
+            />
+          )}
         </form>
       </Card>
 

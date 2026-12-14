@@ -113,7 +113,7 @@ export function EditorToolbar({
   ];
 
   return (
-    <header className="no-print shrink-0 border-b border-[var(--border-hairline)] bg-[var(--bg-tray)]">
+    <header className="no-print shrink-0 border-b border-[var(--border-hairline)] bg-[var(--bg-tray)] pt-[env(safe-area-inset-top)]">
       <div className="flex items-center justify-between gap-2 px-3 sm:px-4 min-h-[48px] py-1.5">
         <ToolbarTitleSection
           title={title}

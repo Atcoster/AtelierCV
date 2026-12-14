@@ -129,7 +129,7 @@ export function LandingSpecimenShowcase({
           <div
             role="group"
             aria-label={t('landing.showcaseLangLabel')}
-            className="flex items-center gap-1 border-t sm:border-t-0 sm:border-l border-[var(--border-hairline)] pt-1.5 sm:pt-0 sm:pl-2"
+            className="flex flex-wrap items-center gap-1 border-t sm:border-t-0 sm:border-l border-[var(--border-hairline)] pt-1.5 sm:pt-0 sm:pl-2"
           >
             {SUPPORTED_LOCALES.map((loc) => {
               const active = loc === specimenLocale;
@@ -137,10 +137,11 @@ export function LandingSpecimenShowcase({
                 <button
                   key={loc}
                   type="button"
+                  data-touch-compact=""
                   aria-pressed={active}
                   onClick={() => setSpecimenLocale(loc)}
                   className={cn(
-                    'rounded-md px-2 min-h-[44px] sm:min-h-[30px] font-mono-tabular text-[12px] font-semibold transition-colors duration-150',
+                    'rounded-md px-2 min-w-[40px] min-h-[36px] sm:min-w-0 sm:min-h-[30px] font-mono-tabular text-[12px] font-semibold transition-colors duration-150',
                     active
                       ? 'bg-[var(--accent-tint)] text-[var(--accent-fg)] border border-[var(--accent)]/40'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent',
@@ -171,7 +172,7 @@ export function LandingSpecimenShowcase({
           </div>
           <Link
             to={customizeHref}
-            className="text-[12.5px] font-semibold text-[var(--accent-fg)] hover:underline"
+            className="inline-flex items-center min-h-[40px] sm:min-h-0 text-[12.5px] font-semibold text-[var(--accent-fg)] hover:underline"
           >
             {t('landing.customizeTemplateCta')}
           </Link>

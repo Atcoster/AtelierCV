@@ -44,11 +44,13 @@ export function Switch({
         id={switchId}
         type="button"
         role="switch"
+        data-touch-compact=""
         aria-checked={checked}
         disabled={disabled}
         onClick={() => onCheckedChange(!checked)}
         className={cn(
           'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border p-0.5',
+          "after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1",
           'transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
           'disabled:opacity-50 disabled:pointer-events-none',
           checked

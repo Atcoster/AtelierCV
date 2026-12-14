@@ -153,11 +153,12 @@ export function TemplateSwitcherStrip({
               <button
                 key={swatch.id}
                 type="button"
+                data-touch-compact=""
                 title={`${swatch.label} (${swatch.hex})`}
                 aria-label={swatch.label}
                 aria-pressed={active}
                 onClick={() => onUpdateAccent(swatch.hex)}
-                className={`relative inline-flex h-11 w-11 sm:h-6 sm:w-6 items-center justify-center rounded-full border transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                className={`relative inline-flex h-8 w-8 sm:h-6 sm:w-6 items-center justify-center rounded-full border transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   active
                     ? 'ring-2 ring-[var(--accent)] ring-offset-1 ring-offset-[var(--bg-tray)] border-black/30 scale-105'
                     : 'border-black/20 hover:scale-105'
@@ -175,7 +176,7 @@ export function TemplateSwitcherStrip({
             onChange={(e) =>
               onUpdateAccent(sanitizeHexColor(e.target.value, activeTemplate.accentColor))
             }
-            className="ml-1 h-11 w-11 sm:h-6 sm:w-6 cursor-pointer rounded border border-[var(--border-strong)] bg-transparent p-0"
+            className="ml-1 h-8 w-8 sm:h-6 sm:w-6 cursor-pointer rounded border border-[var(--border-strong)] bg-transparent p-0"
           />
         </div>
 

@@ -122,7 +122,7 @@ export function AiReviewCard({
           />
         </div>
 
-        <div className="grid grid-cols-1 @[300px]:grid-cols-3 gap-2 pt-1">
+        <div className="flex flex-wrap gap-2 pt-1">
           <Button
             variant="outline"
             size="sm"

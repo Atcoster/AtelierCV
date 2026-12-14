@@ -32,7 +32,7 @@ export function ApplicationsDesktopTable({
   const { t } = useI18n();
 
   return (
-    <div className="hidden lg:block overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-tile)]">
+    <div className="hidden xl:block overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-tile)]">
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-tray)] text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[var(--ink-muted)]">

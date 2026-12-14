@@ -52,10 +52,10 @@ export const CanvasWorkspace = React.memo(function CanvasWorkspace({
     if (!el) return;
 
     const updateFit = () => {
-      const available = Math.max(280, el.clientWidth - 48);
+      const available = Math.max(200, el.clientWidth - 32);
       const nextFit = Math.min(
         1.05,
-        Math.max(0.35, Number((available / pageWidthPx).toFixed(2))),
+        Math.max(0.26, Number((available / pageWidthPx).toFixed(2))),
       );
       setFitScale(nextFit);
     };
@@ -126,9 +126,9 @@ export const CanvasWorkspace = React.memo(function CanvasWorkspace({
       <div
         ref={viewportRef}
         onScroll={handleViewportScroll}
-        className="flex-1 overflow-auto bg-[var(--bg-desk)] p-4 sm:p-6 pb-20 flex justify-center items-start"
+        className="flex-1 overflow-auto bg-[var(--bg-desk)] p-4 sm:p-6 pb-20"
       >
-        <div className="flex flex-col items-center gap-3 pb-8">
+        <div className="mx-auto w-fit flex flex-col items-center gap-3 pb-8">
           <CanvasStatusBanners
             isSamplePersona={isSamplePersona}
             sampleNoticeDismissed={sampleNoticeDismissed}

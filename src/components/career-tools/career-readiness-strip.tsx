@@ -43,7 +43,7 @@ export function CareerReadinessStrip({ context, onSelectTab }: CareerReadinessSt
   }, [activeAppsCount, analyses.length, atsScores, clampedScore, cvs, isEmptyProfile, onSelectTab, t]);
 
   const linkClass =
-    'inline-flex items-center gap-2 rounded-md px-1 py-0.5 text-[12.5px] text-[var(--ink-secondary)] hover:text-[var(--accent-fg)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
+    'inline-flex items-center gap-2 rounded-md px-1.5 min-h-[44px] sm:min-h-0 sm:py-0.5 text-[12.5px] text-[var(--ink-secondary)] hover:text-[var(--accent-fg)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
 
   return (
     <div className="space-y-2">

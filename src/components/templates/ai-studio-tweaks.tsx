@@ -61,12 +61,12 @@ export function AiStudioTweaksPanel({
 
   return (
     <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-tray)] p-3 space-y-2.5">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--ink-muted)]">
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           {t('templates.aiStudio.quickTweaksHeading')}
         </span>
-        <Badge tone={draft.mode === 'llm' ? 'accent' : 'neutral'}>
+        <Badge tone={draft.mode === 'llm' ? 'accent' : 'neutral'} className="max-w-full truncate">
           {draft.mode === 'llm'
             ? t('templates.aiStudio.aiProviderBadge', {
                 provider:

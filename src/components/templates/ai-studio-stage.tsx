@@ -106,7 +106,7 @@ export function AiStudioPreviewStage({
                 {draft.designConfig.typography.headingFont} /{' '}
                 {draft.designConfig.typography.bodyFont}
               </span>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0 max-w-full">
                 {typeof draft.fidelityScore === 'number' && (
                   <Badge
                     tone={draft.fidelityScore >= 88 ? 'success' : 'accent'}
