@@ -45,21 +45,23 @@ export function Slider({
           </span>
         </div>
       )}
-      <input
-        id={sliderId}
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        disabled={disabled}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className={cn(
-          'w-full h-2 rounded-full appearance-none cursor-pointer bg-[var(--border-hairline)] accent-[var(--accent)]',
-          'min-h-[44px] sm:min-h-[32px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
-          'disabled:opacity-50 disabled:cursor-not-allowed',
-        )}
-      />
+      <div className="flex min-h-[44px] sm:min-h-[32px] items-center">
+        <input
+          id={sliderId}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          disabled={disabled}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className={cn(
+            'w-full h-2 rounded-full appearance-none cursor-pointer bg-[var(--border-hairline)] accent-[var(--accent)]',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
+            'disabled:opacity-50 disabled:cursor-not-allowed',
+          )}
+        />
+      </div>
     </div>
   );
 }

@@ -22,7 +22,7 @@ export function ApplicationsMobileList({
   const { locale, t } = useI18n();
 
   return (
-    <div className="lg:hidden space-y-3">
+    <div className="xl:hidden space-y-3">
       {filteredApplications.map((app) => {
         const linkedCv = app.cvId ? cvMap.get(app.cvId) : undefined;
         const linkedLetter = app.coverLetterId
@@ -35,7 +35,7 @@ export function ApplicationsMobileList({
 
         return (
           <Card key={app.id} surface="tile" padding="md" className="space-y-3">
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <button
                 type="button"
                 onClick={() => onOpenDossier(app)}
@@ -87,7 +87,7 @@ export function ApplicationsMobileList({
                   value={app.status}
                   options={stageOptions}
                   onChange={(e) => onQuickStatusChange(app, e.target.value)}
-                  className="bg-[var(--bg-tray)] text-[13px] font-medium"
+                  className="bg-[var(--bg-tray)] text-[16px] sm:text-[13px] font-medium"
                 />
               </div>
 

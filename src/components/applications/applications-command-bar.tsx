@@ -52,7 +52,7 @@ export function ApplicationsCommandBar({
               leftAddon={
                 <Globe className="h-3.5 w-3.5 text-[var(--accent-fg)]" aria-hidden="true" />
               }
-              className="min-h-[34px] text-[13px]"
+              className="sm:min-h-[34px] text-[16px] sm:text-[13px]"
               onChange={(e) => onChangeQuickUrl(e.target.value)}
             />
           </div>
@@ -84,7 +84,7 @@ export function ApplicationsCommandBar({
                   value={searchQuery}
                   onChange={(e) => onChangeSearch(e.target.value)}
                   leftAddon={<Search className="h-3.5 w-3.5" aria-hidden="true" />}
-                  className="min-h-[34px] text-[13px]"
+                  className="sm:min-h-[34px] text-[16px] sm:text-[13px]"
                 />
               </div>
               <div className="sm:w-44 shrink-0">
@@ -92,7 +92,7 @@ export function ApplicationsCommandBar({
                   aria-label={t('applications.filterColumnAria')}
                   value={columnFilter}
                   onChange={(e) => onChangeColumnFilter(e.target.value)}
-                  className="text-[13px]"
+                  className="text-[16px] sm:text-[13px]"
                   options={[
                     { value: 'all', label: t('applications.allColumns') },
                     ...sortedColumns.map((col) => ({

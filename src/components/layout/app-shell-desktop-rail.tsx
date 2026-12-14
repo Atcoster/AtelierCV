@@ -60,7 +60,7 @@ export function AppShellDesktopRail({
             </span>
           </div>
         </Link>
-        <div className="mt-2 flex h-8 items-center justify-between gap-2 border-t border-[var(--border-hairline)]/75 pt-2">
+        <div className="mt-2 flex min-h-8 items-center justify-between gap-2 border-t border-[var(--border-hairline)]/75 pt-2">
           <LanguageSwitcher align="left" className="[&>button]:sm:min-h-8! [&>button]:sm:h-8!" />
           <ThemeToggle compact className="sm:min-h-8! sm:h-8!" />
         </div>

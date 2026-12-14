@@ -53,7 +53,7 @@ export function ColumnDraftRow({
           maxLength={60}
           disabled={disabled}
           onChange={(e) => onUpdateLabel(column.id, e.target.value)}
-          className="min-w-0 flex-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-tray)] px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--ink-primary)] focus:border-[var(--accent)] focus:outline-none"
+          className="min-w-0 flex-1 min-h-[44px] sm:min-h-[36px] rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-tray)] px-2.5 py-1.5 text-[16px] sm:text-[13.5px] font-medium text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus:border-[var(--accent)] focus:outline-none"
         />
         <Badge tone="neutral" className="shrink-0 tabular-nums text-[11px]">
           {t('applications.columnAppsCount', { count: cardCount })}
@@ -76,10 +76,10 @@ export function ColumnDraftRow({
           onChange={(e) =>
             onUpdateTone(column.id, e.target.value as ApplicationColumnTone)
           }
-          className="min-h-[44px] sm:min-h-[36px] rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-tray)] px-2 py-1 text-[12px] text-[var(--ink-primary)] focus:border-[var(--accent)] focus:outline-none"
+          className="min-h-[44px] sm:min-h-[36px] rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-tray)] px-2 py-1 text-[16px] sm:text-[12px] text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus:border-[var(--accent)] focus:outline-none"
         >
           {COLUMN_TONE_ORDER.map((tone) => (
-            <option key={tone} value={tone}>
+            <option key={tone} value={tone} className="bg-[var(--bg-elevated)] text-[var(--ink-primary)]">
               {t(COLUMN_TONE_LABEL_KEYS[tone])}
             </option>
           ))}

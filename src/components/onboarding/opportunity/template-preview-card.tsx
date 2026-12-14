@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { CVDocumentRenderer } from '@/components/cv-renderer';
+import { ScaledCVPreview } from '@/components/templates/scaled-cv-preview';
 import { getLocalizedTemplateTagline } from '@/components/templates/template-i18n';
 import { Badge } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -61,15 +61,11 @@ export function TemplatePreviewCard({
       )}
     >
       <div className="relative w-full aspect-[210/297] overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-desk)] p-2.5 flex items-start justify-center">
-        <div inert className="origin-top pointer-events-none select-none shadow-sm">
-          <CVDocumentRenderer
-            profile={profile}
-            design={previewDesign}
-            scale={0.3}
-            asPreview
-            clipToSinglePage
-          />
-        </div>
+        <ScaledCVPreview
+          profile={profile}
+          design={previewDesign}
+          className="atelier-paper-elevation w-full"
+        />
         {isRecommended && (
           <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2 py-0.5 text-[12px] font-semibold text-white shadow-sm">
             <Check className="h-3 w-3" aria-hidden="true" />

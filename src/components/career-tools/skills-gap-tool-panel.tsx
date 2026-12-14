@@ -146,7 +146,13 @@ export function SkillsGapToolPanel({ context, outputLocale }: { context: ToolsSt
         </div>
         <JobUrlImportBar context={context} pendingUrl={pendingUrl} onPendingUrlHandled={() => setPendingUrl(null)} onImported={handleUrlImported} />
         <form onSubmit={handleSubmit} className="space-y-2.5">
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2.5 items-end">
+          <div
+            className={`grid grid-cols-1 gap-2.5 items-end ${
+              context.analyses.length > 0
+                ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]'
+                : 'md:grid-cols-[minmax(0,1fr)_auto]'
+            }`}
+          >
             {context.analyses.length > 0 && (
               <Select label={t('tools.gapLoadSavedLabel')} value={analysisId} onChange={(e) => handleSelectAnalysis(e.target.value)} options={[{ value: '', label: t('tools.gapPasteCustomOption') }, ...context.analyses.map((a) => ({ value: a.id, label: `${a.companyName} — ${a.jobTitle}` }))]} />
             )}
@@ -168,7 +174,7 @@ export function SkillsGapToolPanel({ context, outputLocale }: { context: ToolsSt
             </div>
           )}
           <span className="sr-only" aria-live="polite">{running ? t('tools.gapRunning') : ''}</span>
-          {error && <ErrorBanner message={error} />}
+          {error && <ErrorBanner message={error} onRetry={() => void runSkillsGap(jobDescription, targetRole, true)} retryLabel={t('common.retry')} />}
         </form>
       </Card>
 

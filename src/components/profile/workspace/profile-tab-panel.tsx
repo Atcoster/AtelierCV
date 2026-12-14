@@ -56,6 +56,7 @@ export function ProfileTabPanel({
         value={activeTab}
         onChange={(id) => onChangeTab(id as ProfileTab)}
         ariaLabel={t('profile.tabsAria')}
+        scrollable
         className="w-full"
       />
 

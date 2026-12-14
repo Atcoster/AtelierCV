@@ -50,7 +50,7 @@ export function BottomProfilePopover({
       role="menu"
       aria-label={t('common.activePersonLabel')}
       className={cn(
-        'absolute bottom-full left-0 mb-2 z-50 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1.5 shadow-[var(--shadow-elevated)]',
+        'absolute bottom-full left-0 mb-2 z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1.5 shadow-[var(--shadow-elevated)]',
         isMobile ? 'right-0' : 'w-64',
       )}
     >

@@ -104,7 +104,7 @@ export function LandingPillarsAndFooter() {
         </div>
       </section>
 
-      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-6">
+      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 text-[12.5px] text-[var(--ink-muted)]">
           <div className="flex items-center gap-2">
             <Lock className="h-3.5 w-3.5 text-[var(--accent-fg)] shrink-0" aria-hidden="true" />

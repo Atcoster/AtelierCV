@@ -98,9 +98,10 @@ export function DashboardAtsChart({
                 <button
                   key={mode}
                   type="button"
+                  data-touch-compact=""
                   aria-pressed={viewMode === mode}
                   onClick={() => setViewMode(mode)}
-                  className={`h-6 rounded-md px-2 text-[11px] font-medium transition-colors duration-150 ${
+                  className={`min-h-[32px] sm:min-h-[24px] sm:h-6 rounded-md px-2.5 sm:px-2 text-[11px] font-medium transition-colors duration-150 ${
                     viewMode === mode
                       ? 'bg-[var(--bg-elevated)] text-[var(--ink-primary)] shadow-xs'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -128,8 +129,8 @@ export function DashboardAtsChart({
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <BarChart data={compareData} layout="vertical" margin={{ top: 6, right: 34, left: 0, bottom: 2 }}>
               <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border-hairline)" />
-              <XAxis type="number" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickLine={false} axisLine={{ stroke: 'var(--border-hairline)' }} tick={{ fill: 'var(--ink-muted)', fontSize: 10 }} />
-              <YAxis type="category" dataKey="shortTitle" width={118} tickLine={false} axisLine={false} tick={<SingleLineYAxisTick />} />
+              <XAxis type="number" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickLine={false} axisLine={{ stroke: 'var(--border-hairline)' }} tick={{ fill: 'var(--ink-muted)', fontSize: 11 }} />
+              <YAxis type="category" dataKey="shortTitle" width={98} tickLine={false} axisLine={false} tick={<SingleLineYAxisTick />} />
               <ReferenceLine x={80} stroke="var(--accent-fg)" strokeDasharray="3 3" />
               <Tooltip cursor={{ fill: 'var(--bg-tray)' }} content={<DashboardChartTooltip suffix="%" />} />
               <Bar dataKey="score" radius={[0, 6, 6, 0]} maxBarSize={18} isAnimationActive={!reducedMotion} style={{ cursor: 'pointer' }} onClick={(entry) => { const id = (entry as { id?: string } | undefined)?.id; if (id) navigate(`/editor/${id}`); }}>
@@ -141,7 +142,7 @@ export function DashboardAtsChart({
         </div>
       ) : breakdown && featuredCv ? (
         <div className="flex flex-1 flex-col justify-between gap-3">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-4">
             <div className="relative h-[120px] w-[144px] shrink-0">
               <RadialBarChart width={144} height={120} cx={72} cy={76} innerRadius={44} outerRadius={60} barSize={11} data={gaugeData} startAngle={205} endAngle={-25}>
                 <PolarAngleAxis type="number" domain={[0, 100]} angleAxisId={0} tick={false} />
@@ -153,7 +154,7 @@ export function DashboardAtsChart({
               </div>
             </div>
 
-            <div className="min-w-0 flex-1 space-y-2.5">
+            <div className="w-full min-w-0 flex-1 space-y-2.5">
               {[
                 { label: t('dashboard.atsChecksPassed'), valueText: breakdown.totalChecks > 0 ? `${breakdown.passedChecks}/${breakdown.totalChecks}` : '—', pct: breakdown.totalChecks > 0 ? Math.round((breakdown.passedChecks / breakdown.totalChecks) * 100) : breakdown.score },
                 { label: t('dashboard.atsQuantified'), valueText: `${breakdown.quantifiedBulletPercent}%`, pct: breakdown.quantifiedBulletPercent },

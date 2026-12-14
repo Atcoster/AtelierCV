@@ -57,6 +57,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={isDisabled}
         aria-busy={loading || undefined}
+        data-touch-target={size === 'icon' ? 'icon' : undefined}
         className={cn(
           'inline-flex items-center justify-center font-medium select-none whitespace-nowrap',
           'transition-colors duration-150 ease-[var(--ease-atelier)]',

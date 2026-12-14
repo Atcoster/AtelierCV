@@ -54,9 +54,10 @@ export function DashboardActivityChart({ weeks }: { weeks: WeeklyActivityDatum[]
               <button
                 key={opt}
                 type="button"
+                data-touch-compact=""
                 aria-pressed={range === opt}
                 onClick={() => setRange(opt)}
-                className={`h-6 rounded-md px-2 font-mono text-[11px] font-medium transition-colors duration-150 ${
+                className={`min-h-[32px] min-w-[40px] sm:min-h-[24px] sm:min-w-0 sm:h-6 rounded-md px-2 font-mono text-[11px] font-medium transition-colors duration-150 ${
                   range === opt
                     ? 'bg-[var(--bg-elevated)] text-[var(--ink-primary)] shadow-xs'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'

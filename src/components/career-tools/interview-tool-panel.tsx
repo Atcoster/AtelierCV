@@ -62,8 +62,8 @@ export function InterviewToolPanel({ context, outputLocale, tone }: InterviewToo
     if (!blocked) setJobDescription(analysis.rawDescription);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (running) return;
     if (!targetRole.trim() && !analysisId && !jobDescription.trim()) { setError(t('tools.interviewRequiredError')); return; }
     abortRef.current?.abort();
@@ -134,7 +134,13 @@ export function InterviewToolPanel({ context, outputLocale, tone }: InterviewToo
           </div>
           <Textarea label={t('tools.interviewFocusLabel')} rows={2} placeholder={t('tools.interviewFocusPlaceholder')} value={jobDescription} onChange={(e) => setJobDescription(e.target.value)} onPaste={(e) => { const u = consumePastedHttpUrl(e); if (u) setPendingUrl(u); }} />
           <p className="sr-only" aria-live="polite">{running ? t('tools.interviewRunning') : ''}</p>
-          {error && <ErrorBanner message={error} />}
+          {error && (
+            <ErrorBanner
+              message={error}
+              onRetry={() => void handleSubmit()}
+              retryLabel={t('common.retry')}
+            />
+          )}
         </form>
       </Card>
 

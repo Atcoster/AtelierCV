@@ -129,12 +129,12 @@ export function SettingsClient() {
       </div>
 
       <Card surface="tile" padding="md" className="space-y-3">
-        <CardHeader className="mb-0">
-          <div className="flex items-start gap-2.5">
+        <CardHeader className="mb-0 flex-wrap gap-2">
+          <div className="flex items-start gap-2.5 min-w-0">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--accent-tint)] text-[var(--accent-fg)]">
               <Globe className="h-4 w-4" aria-hidden="true" />
             </div>
-            <div>
+            <div className="min-w-0">
               <CardTitle as="h2">{t('settings.appearanceTitle')}</CardTitle>
               <CardDescription>{t('settings.languageDesc')}</CardDescription>
             </div>
@@ -148,12 +148,12 @@ export function SettingsClient() {
       </Card>
 
       <Card surface="tile" padding="md" className="space-y-3">
-        <CardHeader className="mb-0">
-          <div>
+        <CardHeader className="mb-0 flex-wrap gap-2">
+          <div className="min-w-0 flex-1">
             <CardTitle as="h2">{t('settings.aiTitle')}</CardTitle>
             <CardDescription>{t('settings.aiDesc')} {t('settings.aiLocalSqliteNote')}</CardDescription>
           </div>
-          <Badge tone="accent"><KeyRound className="h-3 w-3" aria-hidden="true" />{t('settings.aesBadge')}</Badge>
+          <Badge tone="accent" className="shrink-0"><KeyRound className="h-3 w-3" aria-hidden="true" />{t('settings.aesBadge')}</Badge>
         </CardHeader>
         <AiProviderWorkspace settings={settings} presets={presets} onSettingsUpdated={handleAiUpdated} />
       </Card>

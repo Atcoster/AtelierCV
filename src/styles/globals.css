@@ -49,7 +49,7 @@
 
   --ink-primary: #131C18;
   --ink-secondary: #3F4E47;
-  --ink-muted: #5F6F67;
+  --ink-muted: #586860;
 
   --accent: #1B4332;
   --accent-hover: #143326;
@@ -164,7 +164,7 @@ textarea,
 
 /* Touch ergonomics: comfortable 44px hit areas on coarse pointers */
 @media (pointer: coarse) {
-  button:not([data-touch-compact]),
+  button:not([data-touch-compact]):not([role="switch"]),
   [role="tab"],
   [role="menuitem"],
   input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),

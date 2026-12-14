@@ -171,7 +171,7 @@ export function CloudProviderPanel({
           <div role={testResult.ok ? 'status' : 'alert'} className={cn('flex items-start justify-between gap-3 rounded-lg border px-3 py-2.5 text-[13px]', testResult.ok ? 'border-[var(--semantic-success)]/30 bg-[var(--semantic-success-bg)] text-[var(--ink-primary)]' : 'border-[var(--semantic-danger)]/35 bg-[var(--semantic-danger-bg)] text-[var(--ink-primary)]')}>
             <div className="flex items-start gap-2 min-w-0">
               {testResult.ok ? <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--semantic-success)] mt-0.5" aria-hidden="true" /> : <AlertCircle className="h-4 w-4 shrink-0 text-[var(--semantic-danger)] mt-0.5" aria-hidden="true" />}
-              <span className="leading-snug">{testResult.message}</span>
+              <span className="min-w-0 break-words leading-snug">{testResult.message}</span>
             </div>
             {testResult.latencyMs > 0 && <span className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-tile)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)] tabular-nums">{testResult.latencyMs} ms</span>}
           </div>

@@ -79,7 +79,7 @@ export function LocalLlmStatusBanner({ status }: { status: StatusBanner }) {
             aria-hidden="true"
           />
         )}
-        <span className="leading-snug">{status.message}</span>
+        <span className="min-w-0 break-words leading-snug">{status.message}</span>
       </div>
       {typeof status.latencyMs === 'number' && status.latencyMs > 0 && (
         <span className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-tile)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-secondary)] tabular-nums">

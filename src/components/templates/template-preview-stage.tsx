@@ -77,7 +77,7 @@ export function TemplatePreviewStage({
   return (
     <div
       ref={stageRef}
-      className="min-w-0 w-full overflow-x-hidden overflow-y-auto max-h-[72vh] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-desk)] p-3.5 sm:p-5"
+      className="min-w-0 w-full overflow-x-hidden lg:overflow-y-auto lg:max-h-[72dvh] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-desk)] p-3.5 sm:p-5"
     >
       <div className="flex w-full min-w-0 justify-center items-start">
         <div className="shrink-0">

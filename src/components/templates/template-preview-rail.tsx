@@ -72,12 +72,13 @@ export function TemplatePreviewRail({
             {(paletteId !== 'default' || hasCustomColorOverride) && (
               <button
                 type="button"
+                data-touch-compact=""
                 onClick={onSelectDefaultPalette}
                 aria-label={t('templates.paletteGroups.resetToDefaultAria', {
                   name: copy.templateDefault,
                 })}
                 title={copy.templateDefault}
-                className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[var(--border-hairline)] bg-[var(--bg-tile)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                className="inline-flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded border border-[var(--border-hairline)] bg-[var(--bg-tile)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
               </button>

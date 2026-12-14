@@ -18,7 +18,7 @@ export function DossierDrawerHeader({
 }) {
   const { t } = useI18n();
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-tile)] px-5 py-4 sm:px-6">
+    <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] bg-[var(--bg-tile)] px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6">
       <div className="min-w-0">
         <h2
           id={titleId}
@@ -84,23 +84,21 @@ export function DossierDrawerFooter({
   const { t } = useI18n();
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-tray)] px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
-      <div>
-        {application && onRequestDelete && (
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={busy}
-            onClick={() => onRequestDelete(application)}
-            leftIcon={
-              <Trash2 className="h-3.5 w-3.5 text-[var(--semantic-danger)]" aria-hidden="true" />
-            }
-            className="text-[var(--semantic-danger)] hover:bg-[var(--semantic-danger-bg)] hover:text-[var(--semantic-danger)]"
-          >
-            {t('applications.deleteApplicationBtn')}
-          </Button>
-        )}
-      </div>
-      <div className="flex items-center gap-2.5">
+      {application && onRequestDelete && (
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={busy}
+          onClick={() => onRequestDelete(application)}
+          leftIcon={
+            <Trash2 className="h-3.5 w-3.5 text-[var(--semantic-danger)]" aria-hidden="true" />
+          }
+          className="text-[var(--semantic-danger)] hover:bg-[var(--semantic-danger-bg)] hover:text-[var(--semantic-danger)]"
+        >
+          {t('applications.deleteApplicationBtn')}
+        </Button>
+      )}
+      <div className="flex flex-wrap items-center justify-end gap-2.5 ml-auto">
         <Button variant="outline" disabled={busy} onClick={onClose}>
           {t('common.cancel')}
         </Button>

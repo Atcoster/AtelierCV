@@ -61,5 +61,5 @@ export function TemplateCompareModal({
 function cnGrid(count: number): string {
   if (count === 1) return 'grid grid-cols-1 max-w-md mx-auto gap-4';
   if (count === 2) return 'grid grid-cols-1 md:grid-cols-2 gap-4';
-  return 'grid grid-cols-1 md:grid-cols-3 gap-4';
+  return 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
 }

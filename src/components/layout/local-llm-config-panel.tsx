@@ -1,8 +1,9 @@
+import * as React from 'react';
 import { RefreshCw, Save, Server, Trash2, Zap } from 'lucide-react';
 import type { UserSettings } from '@/types';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/lib/i18n';
-import { Badge, Button, Input, Select, Switch } from '@/components/ui';
+import { Badge, Button, ConfirmDialog, Input, Select, Switch } from '@/components/ui';
 import { CUSTOM_MODEL } from './local-llm-api';
 import { LocalLlmPresetSelector, LocalLlmStatusBanner } from './local-llm-subcomponents';
 import { useLocalLlmConfig } from './use-local-llm-config';
@@ -22,6 +23,7 @@ export function LocalLlmConfigPanel({
 }: LocalLlmConfigPanelProps) {
   const { t } = useI18n();
   const cfg = useLocalLlmConfig(settings, onSettingsUpdated);
+  const [removeConfirmOpen, setRemoveConfirmOpen] = React.useState(false);
 
   return (
     <div
@@ -47,14 +49,7 @@ export function LocalLlmConfigPanel({
             loading={cfg.busy === 'clearKey'}
             disabled={cfg.isBusy}
             leftIcon={<Trash2 className="h-3.5 w-3.5" aria-hidden="true" />}
-            onClick={() =>
-              void cfg.patchLocal(
-                { localLlmKey: null },
-                'clearKey',
-                t('aiBrain.keyRemovedTitle'),
-                t('aiBrain.keyRemovedDesc', { provider: t('aiBrain.providerLocalLlmShort') }),
-              )
-            }
+            onClick={() => setRemoveConfirmOpen(true)}
           >
             {t('aiBrain.localClearKey')}
           </Button>
@@ -179,6 +174,19 @@ export function LocalLlmConfigPanel({
       </div>
 
       {cfg.status && <LocalLlmStatusBanner status={cfg.status} />}
+      <ConfirmDialog
+        open={removeConfirmOpen}
+        onClose={() => cfg.busy !== 'clearKey' && setRemoveConfirmOpen(false)}
+        onConfirm={async () => {
+          await cfg.patchLocal({ localLlmKey: null }, 'clearKey', t('aiBrain.keyRemovedTitle'), t('aiBrain.keyRemovedDesc', { provider: t('aiBrain.providerLocalLlmShort') }));
+          setRemoveConfirmOpen(false);
+        }}
+        title={t('aiBrain.removeConfirmTitle', { provider: t('aiBrain.providerLocalLlmShort') })}
+        description={t('aiBrain.removeConfirmDesc', { provider: t('aiBrain.providerLocalLlmName') })}
+        confirmLabel={t('aiBrain.localClearKey')}
+        destructive
+        loading={cfg.busy === 'clearKey'}
+      />
     </div>
   );
 }

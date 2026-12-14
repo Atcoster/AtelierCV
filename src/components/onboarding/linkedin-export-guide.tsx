@@ -27,16 +27,16 @@ export function LinkedInExportGuide({
   return (
     <div className="space-y-2.5">
       {collapsible && (
-        <div className="flex items-center justify-between gap-2.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-tint)]/35 px-3 py-2">
-          <div className="flex items-center gap-2 min-w-0 flex-1">
+        <div className="flex items-start sm:items-center justify-between gap-2.5 rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-tint)]/35 px-3 py-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 flex-1">
             <Archive className="h-4 w-4 shrink-0 text-[var(--accent-fg)]" aria-hidden="true" />
-            <span className="text-[12.5px] font-semibold text-[var(--ink-primary)] shrink-0">
+            <span className="text-[12.5px] font-semibold text-[var(--ink-primary)]">
               {t('create.linkedinGuideZipTitle')}
             </span>
-            <Badge tone="accent" className="shrink-0">
+            <Badge tone="accent" className="max-w-full shrink-0">
               {t('create.linkedinGuideZipBadge')}
             </Badge>
-            <p className="text-[12px] text-[var(--ink-secondary)] line-clamp-2 sm:line-clamp-1 min-w-0">
+            <p className="w-full sm:w-auto sm:flex-1 text-[12px] text-[var(--ink-secondary)] line-clamp-2 sm:line-clamp-1 min-w-0">
               {t('create.linkedinGuideZipDesc')}
             </p>
           </div>

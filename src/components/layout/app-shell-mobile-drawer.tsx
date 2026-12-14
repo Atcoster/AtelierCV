@@ -45,7 +45,7 @@ export function AppShellMobileDrawer({
   return (
     <div className="no-print fixed inset-0 z-50 lg:hidden flex" role="presentation">
       <div
-        className="fixed inset-0 bg-[#181613]/45 backdrop-blur-sm"
+        className="fixed inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -57,7 +57,7 @@ export function AppShellMobileDrawer({
         tabIndex={-1}
         className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-[var(--border-strong)] bg-[var(--bg-tray)] shadow-[var(--shadow-elevated)] focus:outline-none"
       >
-        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <div className="flex items-center gap-2.5">
             <AtelierMark size={28} />
             <span className="font-display text-[18px] font-semibold">

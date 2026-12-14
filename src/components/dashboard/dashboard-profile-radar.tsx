@@ -57,11 +57,11 @@ export function DashboardProfileRadar({
 
       <div className="min-w-0 h-[205px] w-full" aria-label={t('dashboard.chartProfileTitle')}>
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-          <RadarChart data={data} cx="50%" cy="50%" outerRadius="72%">
+          <RadarChart data={data} cx="50%" cy="50%" outerRadius="58%" margin={{ top: 8, right: 24, bottom: 8, left: 24 }}>
             <PolarGrid stroke="var(--border-hairline)" />
             <PolarAngleAxis
               dataKey="displayLabel"
-              tick={{ fill: 'var(--ink-secondary)', fontSize: 11.5 }}
+              tick={{ fill: 'var(--ink-secondary)', fontSize: 11 }}
             />
             <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
             <Tooltip content={<DashboardChartTooltip suffix="%" />} />

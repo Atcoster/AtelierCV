@@ -71,9 +71,10 @@ export function DashboardPipelineChart({
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-hairline)" />
             <XAxis
               dataKey="shortLabel"
+              interval={0}
               tickLine={false}
               axisLine={{ stroke: 'var(--border-hairline)' }}
-              tick={{ fill: 'var(--ink-secondary)', fontSize: 11.5 }}
+              tick={{ fill: 'var(--ink-secondary)', fontSize: 11 }}
             />
             <YAxis
               allowDecimals={false}

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useI18n } from '@/lib/i18n';
@@ -69,19 +70,14 @@ export function Dialog({
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!open || typeof document === 'undefined') return null;
 
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
-      role="presentation"
-    >
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="presentation">
       <div
-        className="fixed inset-0 bg-[#181613]/45 backdrop-blur-sm"
+        className="fixed inset-0 bg-[var(--overlay-scrim)] backdrop-blur-sm"
         aria-hidden="true"
-        onClick={() => {
-          if (!closeDisabled) onClose();
-        }}
+        onClick={() => { if (!closeDisabled) onClose(); }}
       />
       <div
         ref={panelRef}
@@ -97,45 +93,28 @@ export function Dialog({
           MAX_WIDTH_MAP[size],
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-4 sm:px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-4 sm:px-5 py-4">
           <div className="min-w-0">
-            <h2
-              id={titleId}
-              className="font-display text-[20px] font-semibold tracking-tight text-[var(--ink-primary)]"
-            >
+            <h2 id={titleId} className="font-display text-[20px] font-semibold tracking-tight text-[var(--ink-primary)]">
               {title}
             </h2>
-            {description && (
-              <p
-                id={descId}
-                className="mt-1 text-[13px] text-[var(--ink-secondary)]"
-              >
-                {description}
-              </p>
-            )}
+            {description && <p id={descId} className="mt-1 text-[13px] text-[var(--ink-secondary)]">{description}</p>}
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t('common.close')}
-            disabled={closeDisabled}
-            onClick={onClose}
-          >
+          <Button variant="ghost" size="icon" className="shrink-0" aria-label={t('common.close')} disabled={closeDisabled} onClick={onClose}>
             <X className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
-
-        <div className={cn('overflow-y-auto overscroll-contain px-4 sm:px-5 py-4 text-[14px]', !footer && 'pb-[max(0.875rem,env(safe-area-inset-bottom))]')}>
+        <div className={cn('flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-5 py-4 text-[14px]', !footer && 'pb-[max(0.875rem,env(safe-area-inset-bottom))]')}>
           {children}
         </div>
-
         {footer && (
-          <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end border-t border-[var(--border-hairline)] bg-[var(--bg-tray)] px-4 sm:px-5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+          <div className="flex shrink-0 flex-col-reverse gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end border-t border-[var(--border-hairline)] bg-[var(--bg-tray)] px-4 sm:px-5 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
             {footer}
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

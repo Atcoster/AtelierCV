@@ -5,6 +5,7 @@ export interface TooltipProps {
   content: string;
   children: React.ReactNode;
   side?: 'top' | 'bottom';
+  align?: 'center' | 'left' | 'right';
   className?: string;
 }
 
@@ -26,10 +27,13 @@ export function Tooltip({
   content,
   children,
   side = 'top',
+  align = 'center',
   className,
 }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
   const tooltipId = React.useId();
+  const alignClass =
+    align === 'left' ? 'left-0' : align === 'right' ? 'right-0' : 'left-1/2 -translate-x-1/2';
 
   return (
     <span
@@ -49,7 +53,8 @@ export function Tooltip({
           id={tooltipId}
           role="tooltip"
           className={cn(
-            'pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap',
+            'pointer-events-none absolute z-50 whitespace-nowrap',
+            alignClass,
             'rounded-md border border-[var(--border-strong)] bg-[var(--ink-primary)] px-2.5 py-1',
             'text-[12px] font-medium text-[var(--bg-tile)] shadow-sm',
             side === 'top' ? 'bottom-full mb-1.5' : 'top-full mt-1.5',

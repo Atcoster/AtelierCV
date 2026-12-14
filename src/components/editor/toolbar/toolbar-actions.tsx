@@ -39,7 +39,7 @@ export function ToolbarActions({
   return (
     <div className="flex items-center justify-end gap-1.5 shrink-0">
       <div className="hidden sm:inline-flex items-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-tile)] p-0.5">
-        <Tooltip content={`${t('editor.undo')} (Ctrl+Z)`}>
+        <Tooltip content={`${t('editor.undo')} (Ctrl+Z)`} side="bottom">
           <Button
             variant="ghost"
             size="icon"
@@ -51,7 +51,7 @@ export function ToolbarActions({
             <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
         </Tooltip>
-        <Tooltip content={`${t('editor.redo')} (Ctrl+Shift+Z)`}>
+        <Tooltip content={`${t('editor.redo')} (Ctrl+Shift+Z)`} side="bottom">
           <Button
             variant="ghost"
             size="icon"
@@ -66,7 +66,7 @@ export function ToolbarActions({
       </div>
 
       <span className="hidden sm:inline-flex">
-        <Tooltip content={t('editor.switchTemplate')}>
+        <Tooltip content={t('editor.switchTemplate')} side="bottom">
           <Button
             variant="outline"
             size="sm"

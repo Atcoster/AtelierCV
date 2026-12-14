@@ -99,7 +99,7 @@ export function KanbanCardFooter({
           value={app.status}
           options={stageOptions}
           onChange={(e) => onQuickStatusChange(app, e.target.value)}
-          className="sm:min-h-[32px] bg-[var(--bg-tray)] py-1 text-[12px] font-medium"
+          className="sm:min-h-[32px] bg-[var(--bg-tray)] py-1 text-[16px] sm:text-[12px] font-medium"
         />
       </div>
 

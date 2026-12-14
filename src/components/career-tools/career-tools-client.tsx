@@ -19,7 +19,7 @@ const WRITING_TABS = new Set<ToolTabId>(['linkedin', 'bio', 'interview-prep', 'o
 const resolveTabParam = (raw: string | null): ToolTabId => (raw && VALID_TABS.has(raw as ToolTabId) ? (raw as ToolTabId) : 'quality-check');
 
 const SELECT_WRAP_CLS = 'inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-tile)] px-2.5 min-h-[44px] sm:min-h-[32px] text-[12px] font-medium text-[var(--ink-secondary)]';
-const SELECT_CLS = 'bg-transparent text-[12px] font-semibold text-[var(--ink-primary)] focus:outline-none cursor-pointer pr-0.5';
+const SELECT_CLS = 'bg-transparent text-[16px] sm:text-[12px] font-semibold text-[var(--ink-primary)] focus:outline-none cursor-pointer pr-0.5';
 
 /** Career Tools Studio shell: compact controls, readiness strip, 6-tool tabs, and preserved tab state. */
 export function CareerToolsClient() {

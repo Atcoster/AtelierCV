@@ -137,6 +137,7 @@ export function ActionMenu({
       ) : (
         <button
           ref={triggerRef} type="button" disabled={disabled} aria-haspopup="menu" aria-expanded={open}
+          data-touch-target="icon"
           aria-controls={open ? menuId : undefined} aria-label={resolvedLabel}
           onClick={() => setOpen((prev) => !prev)} onKeyDown={handleTriggerKeyDown}
           className={cn(
