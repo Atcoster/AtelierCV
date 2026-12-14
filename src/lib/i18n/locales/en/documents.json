@@ -1,0 +1,184 @@
+{
+  "cvDocument": {
+    "sections": {
+      "summary": "Professional Summary",
+      "workExperience": "Work Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "projects": "Projects",
+      "certifications": "Certifications",
+      "languages": "Languages",
+      "volunteer": "Volunteer Experience",
+      "recommendations": "Recommendations",
+      "additionalSections": "Additional Highlights",
+      "keyAchievements": "Key Achievements",
+      "strengths": "Strengths",
+      "myTime": "My Time",
+      "lifePhilosophy": "Life Philosophy",
+      "interests": "Interests",
+      "contact": "Contact",
+      "references": "References"
+    },
+    "present": "Present",
+    "verified": "Verified",
+    "yourName": "Your Name",
+    "pageOf": "Page {current} of {total}",
+    "contacts": {
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portfolio",
+      "website": "Website"
+    },
+    "micro": {
+      "coreSkillGroup": "Core",
+      "stack": "Stack:",
+      "grade": "Grade:",
+      "atConnector": "at",
+      "credentialId": "Credential ID",
+      "issuedBy": "Issued by",
+      "verify": "Verify",
+      "referencesOnRequest": "References available upon request",
+      "clickToEdit": "Click to edit",
+      "selectSectionAria": "Select {section} section",
+      "editHeaderAria": "Edit personal details and header",
+      "portraitAlt": "{name} portrait",
+      "personalDetailsLabel": "personal details and header",
+      "contactDetailsLabel": "contact details",
+      "summarySectionLabel": "summary section"
+    },
+    "skillProficiency": {
+      "foundational": "Foundational",
+      "working": "Working",
+      "proficient": "Proficient",
+      "expert": "Expert"
+    },
+    "languageProficiency": {
+      "Native": "Native",
+      "Bilingual": "Bilingual",
+      "Full Professional": "Full Professional",
+      "Professional Working": "Professional Working",
+      "Limited Working": "Limited Working",
+      "Elementary": "Elementary"
+    },
+    "workMode": {
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "onsite": "On-site"
+    }
+  },
+  "coverLetterDocument": {
+    "recipientTitle": "Hiring Team",
+    "salutation": "Dear Hiring Team,",
+    "signOff": "Sincerely,",
+    "rePrefix": "Re:",
+    "dateLabel": "Date",
+    "applicantName": "Applicant Name",
+    "placeholderOpening": "I am writing to express my strong interest in this opportunity.",
+    "placeholderBody": "My verified career background aligns closely with the priorities of your team."
+  },
+  "sampleProfile": {
+    "fullName": "Elena Vance (Sample Persona)",
+    "location": "Zurich, Switzerland",
+    "photoAlt": "Sample profile portrait slot",
+    "headline": "Staff Design Engineer & Product Systems Architect",
+    "summary": "Staff Design Engineer with 9+ years bridging editorial typography, accessible React component architectures, and high-throughput SaaS workflows. Led multi-brand design systems serving 4.2M monthly active users, cut frontend bundle regressions by 38%, and partnered with product leadership to ship measurable retention gains.",
+    "workExperience": {
+      "exp1": {
+        "role": "Staff Design Engineer",
+        "location": "Zurich, Switzerland",
+        "employmentType": "Full-time",
+        "summary": "Technical lead for the core workspace UI platform, design token pipeline, and document-editing canvas used by 120+ product engineers.",
+        "highlight1": "Architected a WCAG 2.1 AA component library in React 19 and TypeScript, reducing UI defect tickets by 44% across 14 product squads.",
+        "highlight2": "Rebuilt the live document preview engine with deterministic CSS print sheets, cutting PDF render latency from 2.4s to 480ms.",
+        "highlight3": "Established automated visual regression and accessibility gates in CI, maintaining 99.4% compliance.",
+        "metric1": "44% fewer UI defects",
+        "metric2": "480ms render latency",
+        "metric3": "4.2M MAU"
+      },
+      "exp2": {
+        "role": "Senior Product Designer & Frontend Engineer",
+        "location": "Berlin, Germany",
+        "employmentType": "Full-time",
+        "summary": "Owned the editorial layout studio and long-form authoring workspace for independent print and digital magazines.",
+        "highlight1": "Shipped a dual-mode print/web typography inspector that increased paid studio conversions by 27% YoY.",
+        "highlight2": "Built keyboard-first command palettes and accessible section reordering, improving authoring speed by 31%.",
+        "metric1": "+27% conversion",
+        "metric2": "31% faster authoring"
+      },
+      "exp3": {
+        "role": "UI Engineer",
+        "location": "Amsterdam, Netherlands",
+        "employmentType": "Full-time",
+        "summary": "Developed high-density financial telemetry dashboards with strict keyboard accessibility and responsive layouts.",
+        "highlight1": "Delivered modular table and filter primitives handling 50k+ rows with sub-50ms interaction latency.",
+        "highlight2": "Standardized chart color palettes for color-vision deficiency compliance across 18 enterprise views.",
+        "metric1": "50k+ rows <50ms",
+        "metric2": "18 enterprise views"
+      }
+    },
+    "education": {
+      "edu1": {
+        "degree": "M.Sc.",
+        "fieldOfStudy": "Computer Science (Human-Computer Interaction)",
+        "location": "Zurich, Switzerland",
+        "honors": "With Distinction",
+        "coursework1": "Interactive Systems",
+        "coursework2": "Information Visualization",
+        "coursework3": "Type Systems"
+      },
+      "edu2": {
+        "degree": "B.Sc.",
+        "fieldOfStudy": "Industrial Design Engineering",
+        "location": "Delft, Netherlands",
+        "honors": "Cum Laude",
+        "coursework1": "Editorial Typography",
+        "coursework2": "Human Factors",
+        "coursework3": "Web Engineering"
+      }
+    },
+    "skillCategories": {
+      "engineering": "Engineering",
+      "architecture": "Architecture",
+      "design": "Design",
+      "quality": "Quality"
+    },
+    "skillNames": {
+      "designSystems": "Design Systems",
+      "printTypography": "Print Typography"
+    },
+    "certifications": {
+      "cert1Name": "IAAP Certified Professional in Accessibility (CPACC)"
+    },
+    "languages": {
+      "lang1": "English",
+      "lang2": "German",
+      "lang3": "Dutch"
+    },
+    "projects": {
+      "proj1Role": "Creator & Maintainer",
+      "proj1Organization": "Open Source",
+      "proj1Summary": "Deterministic A4/Letter CSS pagination utilities for multi-column editorial web documents.",
+      "proj1Highlight1": "Adopted by 1,400+ developers with zero runtime dependencies and @page print validation."
+    },
+    "volunteer": {
+      "vol1Role": "Accessibility Advisor",
+      "vol1Cause": "Digital Inclusion",
+      "vol1Summary": "Quarterly WCAG audits for public-interest municipal web portals.",
+      "vol1Highlight1": "Reduced screen-reader form errors by 70% across 5 civic portals."
+    },
+    "recommendations": {
+      "rec1AuthorTitle": "VP of Engineering",
+      "rec1Relationship": "Direct Manager",
+      "rec1Quote": "Elena combines the rare eye of an editorial typographer with systems-grade frontend rigor."
+    },
+    "additionalSections": {
+      "add1Title": "Selected Talks & Publications",
+      "add1Item1Title": "Print-Grade Precision on the Modern Web",
+      "add1Item1Subtitle": "SmashingConf Freiburg",
+      "add1Item1Description": "Keynote on @page rules, tabular numerics, and lossless browser-to-PDF rendering."
+    }
+  }
+}

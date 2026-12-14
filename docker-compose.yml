@@ -1,0 +1,48 @@
+# AtelierCV Self-Hosting Docker Compose Configuration
+#
+# Quickstart:
+#   1. cp .env.example .env
+#   2. Generate three 32+ character secrets (`openssl rand -hex 32`) and set
+#      SESSION_SECRET, APP_ENCRYPTION_KEY, and PRINT_TOKEN_SECRET in .env
+#   3. docker compose up -d --build
+#   4. Open http://localhost:3000
+
+services:
+  atelier-cv:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: atelier-cv
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      NODE_ENV: production
+      AUTH_MODE: "${AUTH_MODE:-accounts}"
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      APP_URL: "${APP_URL:-http://localhost:3000}"
+      ATELIER_DB_PATH: "${ATELIER_DB_PATH:-/app/data/atelier-cv.db}"
+      # Required 32+ character production secrets (set in .env)
+      SESSION_SECRET: "${SESSION_SECRET:?Set SESSION_SECRET in .env (openssl rand -hex 32)}"
+      APP_ENCRYPTION_KEY: "${APP_ENCRYPTION_KEY:?Set APP_ENCRYPTION_KEY in .env (openssl rand -hex 32)}"
+      PRINT_TOKEN_SECRET: "${PRINT_TOKEN_SECRET:?Set PRINT_TOKEN_SECRET in .env (openssl rand -hex 32)}"
+      # Reverse proxy & hardening controls
+      TRUST_PROXY_HOPS: "${TRUST_PROXY_HOPS:-0}"
+      ENABLE_DEMO_MODE: "${ENABLE_DEMO_MODE:-true}"
+      ALLOW_LOCAL_LLM: "${ALLOW_LOCAL_LLM:-false}"
+      LOCAL_LLM_ALLOWED_HOSTS: "${LOCAL_LLM_ALLOWED_HOSTS:-}"
+      ALLOW_DEMO_SERVER_AI_KEYS: "${ALLOW_DEMO_SERVER_AI_KEYS:-false}"
+      # Optional server-side cloud AI keys (users can also configure BYOK in Settings)
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      # Headless Chromium inside Docker
+      CHROMIUM_NO_SANDBOX: "${CHROMIUM_NO_SANDBOX:-true}"
+    # Uncomment on Linux to reach Ollama / LM Studio running on the Docker host
+    # via http://host.docker.internal:11434 or http://host.docker.internal:1234:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"

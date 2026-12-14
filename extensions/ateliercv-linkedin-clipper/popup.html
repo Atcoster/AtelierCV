@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AtelierCV LinkedIn Clipper</title>
+  <style>
+    body { margin: 0; padding: 14px; width: 320px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #faf9f6; color: #181613; }
+    .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .brand img { display: block; border-radius: 5px; flex-shrink: 0; }
+    h1 { margin: 0; font-size: 15px; font-weight: 700; }
+    .ver { margin-left: auto; font-size: 10.5px; font-weight: 600; color: #4a463f; background: #ece8df; padding: 2px 6px; border-radius: 999px; }
+    p { margin: 0 0 10px; font-size: 12px; color: #4a463f; }
+    label.field-label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 4px; color: #4a463f; }
+    input[type="url"] { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #d6d0c4; border-radius: 7px; font-size: 12px; background: #fff; margin-bottom: 9px; }
+    .toggle { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border: 1px solid #e2ddd3; border-radius: 8px; background: #fff; margin-bottom: 10px; cursor: pointer; }
+    .toggle input { margin: 2px 0 0; accent-color: #1b4332; cursor: pointer; }
+    .toggle-title { display: block; font-size: 12px; font-weight: 600; color: #181613; }
+    .toggle-desc { display: block; font-size: 11px; color: #6e685f; margin-top: 1px; }
+    button { width: 100%; padding: 9px 12px; border: none; border-radius: 8px; background: #1b4332; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #143326; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .progress-wrap { display: none; height: 5px; margin-top: 10px; border-radius: 999px; background: #e5e1d8; overflow: hidden; }
+    .progress-wrap.active { display: block; }
+    .progress-bar { height: 100%; width: 100%; background: #1b4332; transform-origin: left center; transform: scaleX(0.08); transition: transform 180ms ease-out; }
+    #status { margin-top: 8px; font-size: 12px; color: #4a463f; min-height: 16px; }
+    #status.err { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <img src="icons/icon-48.png" alt="AtelierCV" width="22" height="22" />
+    <h1>AtelierCV Clipper</h1>
+    <span id="ext-ver" class="ver">v0.1.0</span>
+  </div>
+  <p>Reads your open LinkedIn profile locally — zero external servers or tracking.</p>
+  <label class="field-label" for="studio-url">AtelierCV URL</label>
+  <input id="studio-url" type="url" value="http://localhost:3000" />
+  <label class="toggle" for="deep-mode">
+    <input id="deep-mode" type="checkbox" checked />
+    <span>
+      <span class="toggle-title">Deep Capture (100% Data)</span>
+      <span class="toggle-desc">Reads all jobs, skills, contact info &amp; profile photo</span>
+    </span>
+  </label>
+  <button id="send-btn" type="button">Send Profile to AtelierCV</button>
+  <div id="progress-wrap" class="progress-wrap" aria-hidden="true">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

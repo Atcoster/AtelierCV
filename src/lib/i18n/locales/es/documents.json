@@ -1,0 +1,184 @@
+{
+  "cvDocument": {
+    "sections": {
+      "summary": "Resumen Profesional",
+      "workExperience": "Experiencia Laboral",
+      "education": "Formación Académica",
+      "skills": "Competencias",
+      "projects": "Proyectos",
+      "certifications": "Certificaciones",
+      "languages": "Idiomas",
+      "volunteer": "Voluntariado",
+      "recommendations": "Recomendaciones",
+      "additionalSections": "Información Adicional",
+      "keyAchievements": "Logros Clave",
+      "strengths": "Fortalezas",
+      "myTime": "Distribución del Tiempo",
+      "lifePhilosophy": "Filosofía de Trabajo",
+      "interests": "Intereses",
+      "contact": "Contacto",
+      "references": "Referencias"
+    },
+    "present": "Actualidad",
+    "verified": "Verificado",
+    "yourName": "Tu Nombre",
+    "pageOf": "Página {current} de {total}",
+    "contacts": {
+      "email": "Correo",
+      "phone": "Teléfono",
+      "location": "Ubicación",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portafolio",
+      "website": "Sitio web"
+    },
+    "micro": {
+      "coreSkillGroup": "Principal",
+      "stack": "Tecnologías:",
+      "grade": "Nota:",
+      "atConnector": "en",
+      "credentialId": "ID de credencial",
+      "issuedBy": "Emitido por",
+      "verify": "Verificar",
+      "referencesOnRequest": "Referencias disponibles bajo solicitud",
+      "clickToEdit": "Haz clic para editar",
+      "selectSectionAria": "Seleccionar sección {section}",
+      "editHeaderAria": "Editar datos personales y encabezado",
+      "portraitAlt": "Retrato de {name}",
+      "personalDetailsLabel": "datos personales y encabezado",
+      "contactDetailsLabel": "datos de contacto",
+      "summarySectionLabel": "sección de resumen"
+    },
+    "skillProficiency": {
+      "foundational": "Básico",
+      "working": "Intermedio",
+      "proficient": "Avanzado",
+      "expert": "Experto"
+    },
+    "languageProficiency": {
+      "Native": "Nativo",
+      "Bilingual": "Bilingüe",
+      "Full Professional": "Profesional completo",
+      "Professional Working": "Profesional",
+      "Limited Working": "Intermedio",
+      "Elementary": "Elemental"
+    },
+    "workMode": {
+      "remote": "Remoto",
+      "hybrid": "Híbrido",
+      "onsite": "Presencial"
+    }
+  },
+  "coverLetterDocument": {
+    "recipientTitle": "Equipo de Selección",
+    "salutation": "Estimado equipo de selección,",
+    "signOff": "Atentamente,",
+    "rePrefix": "Asunto:",
+    "dateLabel": "Fecha",
+    "applicantName": "Nombre del Candidato",
+    "placeholderOpening": "Me dirijo a ustedes para expresar mi firme interés en esta oportunidad.",
+    "placeholderBody": "Mi trayectoria profesional verificada encaja estrechamente con las prioridades de su equipo."
+  },
+  "sampleProfile": {
+    "fullName": "Elena Vance (Perfil de Muestra)",
+    "location": "Zúrich, Suiza",
+    "photoAlt": "Espacio de retrato de ejemplo",
+    "headline": "Ingeniera Principal de Diseño y Arquitecta de Sistemas de Producto",
+    "summary": "Ingeniera Principal de Diseño con más de 9 años uniendo tipografía editorial, arquitecturas accesibles en React y flujos SaaS de alto rendimiento. Lideró sistemas de diseño multimarca para 4,2 M de usuarios activos mensuales, redujo las regresiones de bundle en un 38 % y colaboró con dirección de producto para impulsar mejoras medibles de retención.",
+    "workExperience": {
+      "exp1": {
+        "role": "Ingeniera Principal de Diseño",
+        "location": "Zúrich, Suiza",
+        "employmentType": "Jornada completa",
+        "summary": "Líder técnica de la plataforma central de interfaz, el pipeline de tokens de diseño y el lienzo de edición utilizado por más de 120 ingenieros de producto.",
+        "highlight1": "Diseñó una biblioteca de componentes WCAG 2.1 AA en React 19 y TypeScript, reduciendo en un 44 % las incidencias de interfaz en 14 equipos de producto.",
+        "highlight2": "Reconstruyó el motor de vista previa en vivo con hojas de impresión CSS deterministas, reduciendo la latencia de generación de PDF de 2,4 s a 480 ms.",
+        "highlight3": "Implantó controles automatizados de regresión visual y accesibilidad en CI, manteniendo un 99,4 % de cumplimiento.",
+        "metric1": "44 % menos errores de UI",
+        "metric2": "480 ms de latencia",
+        "metric3": "4,2 M MAU"
+      },
+      "exp2": {
+        "role": "Diseñadora de Producto Sénior e Ingeniera Frontend",
+        "location": "Berlín, Alemania",
+        "employmentType": "Jornada completa",
+        "summary": "Responsable del estudio de maquetación editorial y del entorno de redacción extensa para revistas impresas y digitales independientes.",
+        "highlight1": "Lanzó un inspector tipográfico dual para impresión y web que incrementó en un 27 % interanual las conversiones de pago del estudio.",
+        "highlight2": "Creó paletas de comandos orientadas a teclado y reordenación accesible de secciones, aumentando la velocidad de edición en un 31 %.",
+        "metric1": "+27 % de conversión",
+        "metric2": "31 % edición más rápida"
+      },
+      "exp3": {
+        "role": "Ingeniera de Interfaces (UI)",
+        "location": "Ámsterdam, Países Bajos",
+        "employmentType": "Jornada completa",
+        "summary": "Desarrolló paneles de telemetría financiera de alta densidad con estricta accesibilidad por teclado y diseños adaptables.",
+        "highlight1": "Entregó primitivas modulares de tablas y filtros capaces de gestionar más de 50 000 filas con una latencia inferior a 50 ms.",
+        "highlight2": "Estandarizó paletas de gráficos accesibles para daltonismo en 18 vistas empresariales.",
+        "metric1": "50 000+ filas <50 ms",
+        "metric2": "18 vistas empresariales"
+      }
+    },
+    "education": {
+      "edu1": {
+        "degree": "Máster (M.Sc.)",
+        "fieldOfStudy": "Informática (Interacción Persona-Ordenador)",
+        "location": "Zúrich, Suiza",
+        "honors": "Con Distinción",
+        "coursework1": "Sistemas Interactivos",
+        "coursework2": "Visualización de Información",
+        "coursework3": "Sistemas de Tipos"
+      },
+      "edu2": {
+        "degree": "Grado (B.Sc.)",
+        "fieldOfStudy": "Ingeniería de Diseño Industrial",
+        "location": "Delft, Países Bajos",
+        "honors": "Cum Laude",
+        "coursework1": "Tipografía Editorial",
+        "coursework2": "Factores Humanos",
+        "coursework3": "Ingeniería Web"
+      }
+    },
+    "skillCategories": {
+      "engineering": "Ingeniería",
+      "architecture": "Arquitectura",
+      "design": "Diseño",
+      "quality": "Calidad"
+    },
+    "skillNames": {
+      "designSystems": "Sistemas de Diseño",
+      "printTypography": "Tipografía Editorial"
+    },
+    "certifications": {
+      "cert1Name": "Profesional Certificado en Accesibilidad IAAP (CPACC)"
+    },
+    "languages": {
+      "lang1": "Inglés",
+      "lang2": "Alemán",
+      "lang3": "Neerlandés"
+    },
+    "projects": {
+      "proj1Role": "Creadora y Mantenedora",
+      "proj1Organization": "Código Abierto",
+      "proj1Summary": "Utilidades deterministas de paginación CSS en A4/Letter para documentos web editoriales multicolumna.",
+      "proj1Highlight1": "Adoptado por más de 1400 desarrolladores sin dependencias en ejecución y con validación de impresión @page."
+    },
+    "volunteer": {
+      "vol1Role": "Asesora de Accesibilidad",
+      "vol1Cause": "Inclusión Digital",
+      "vol1Summary": "Auditorías trimestrales WCAG para portales web municipales de interés público.",
+      "vol1Highlight1": "Redujo en un 70 % los errores de formularios en lectores de pantalla en 5 portales cívicos."
+    },
+    "recommendations": {
+      "rec1AuthorTitle": "Vicepresidente de Ingeniería",
+      "rec1Relationship": "Responsable Directo",
+      "rec1Quote": "Elena combina el criterio poco común de una tipógrafa editorial con un rigor de ingeniería frontend de primer nivel."
+    },
+    "additionalSections": {
+      "add1Title": "Charlas y Publicaciones Destacadas",
+      "add1Item1Title": "Precisión de Calidad Impresa en la Web Moderna",
+      "add1Item1Subtitle": "SmashingConf Friburgo",
+      "add1Item1Description": "Ponencia principal sobre reglas @page, cifras tabulares y renderizado PDF sin pérdida desde el navegador."
+    }
+  }
+}

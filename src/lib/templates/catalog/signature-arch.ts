@@ -1,0 +1,71 @@
+import type { TemplateSpec } from './builder';
+
+// Signature interlocking maritime arch premium architecture
+export const SIGNATURE_ARCH_SPECS: TemplateSpec[] = [
+  {
+    id: 'premium-maritime-arch',
+    name: 'Maritime Arch Studio',
+    tagline:
+      'Interlocking deep-navy rail, warm bronze skills stadium & arched portrait frame',
+    description:
+      'Signature architectural two-column CV pairing an uppercase two-weight masthead and rounded role pill with an interlocking navy summary stadium, arched top-right portrait frame, warm bronze skills card, vertical date pills, and circular language rings.',
+    category: 'premium',
+    tier: 'premium',
+    jobRoles: ['Marketing & Brand', 'Product Designer', 'Executive & Leadership'],
+    industries: ['Creative Direction', 'Brand Strategy', 'Product Design', 'Consulting'],
+    seniorityLevels: ['Mid', 'Senior', 'Lead', 'Director'],
+    atsCompatibility: 'high',
+    supportsPhoto: true,
+    recommendedPhotoFrame: 'arch-bottom',
+    blueprint: 'two-column-left',
+    isFeatured: true,
+    layout: {
+      premiumVariant: 'maritime-arch',
+      columns: 2,
+      columnWidth: { mainPercent: 60, sidebarPercent: 40 },
+      headerPosition: 'top-full',
+      sidebarPosition: 'left',
+      sidebarStyle: 'full-bleed-dark',
+      marginsMm: { top: 10, right: 12, bottom: 12, left: 12 },
+      sectionSpacingPx: 14,
+      elementSpacingPx: 7,
+    },
+    typography: {
+      headingFont: 'Montserrat',
+      bodyFont: 'Plus Jakarta Sans',
+      fontSizePt: 9.2,
+      headingScale: 1.4,
+      fontWeight: { heading: 700, body: 400 },
+      sectionHeadingTransform: 'uppercase',
+    },
+    colors: {
+      background: '#FFFFFF',
+      surface: '#0C3354',
+      primary: '#0C3354',
+      secondary: '#334E68',
+      accent: '#B57C4E',
+      headings: '#0C3354',
+      body: '#334155',
+      muted: '#64748B',
+      borders: '#E2E8F0',
+      dividers: '#CBD5E1',
+    },
+    photoSettings: {
+      enabled: true,
+      frame: 'arch-bottom',
+      sizePx: 148,
+      borderWidthPx: 6,
+      borderColor: '#FFFFFF',
+      alignment: 'right',
+    },
+    icons: {
+      style: 'solid-accent',
+      showContactIcons: true,
+      showSectionIcons: false,
+      skillStyle: 'knob-slider',
+      languageStyle: 'rings',
+      dividerStyle: 'hairline',
+      bulletStyle: 'disc',
+    },
+  },
+];

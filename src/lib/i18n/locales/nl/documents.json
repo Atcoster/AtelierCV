@@ -1,0 +1,184 @@
+{
+  "cvDocument": {
+    "sections": {
+      "summary": "Professioneel Profiel",
+      "workExperience": "Werkervaring",
+      "education": "Opleiding",
+      "skills": "Vaardigheden",
+      "projects": "Projecten",
+      "certifications": "Certificeringen",
+      "languages": "Talen",
+      "volunteer": "Vrijwilligerswerk",
+      "recommendations": "Aanbevelingen",
+      "additionalSections": "Overige Gegevens",
+      "keyAchievements": "Belangrijkste Prestaties",
+      "strengths": "Sterke Punten",
+      "myTime": "Tijdsverdeling",
+      "lifePhilosophy": "Werkfilosofie",
+      "interests": "Interesses",
+      "contact": "Contact",
+      "references": "Referenties"
+    },
+    "present": "Heden",
+    "verified": "Geverifieerd",
+    "yourName": "Jouw Naam",
+    "pageOf": "Pagina {current} van {total}",
+    "contacts": {
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "location": "Locatie",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portfolio",
+      "website": "Website"
+    },
+    "micro": {
+      "coreSkillGroup": "Kern",
+      "stack": "Stack:",
+      "grade": "Cijfer:",
+      "atConnector": "bij",
+      "credentialId": "Certificaat-ID",
+      "issuedBy": "Uitgegeven door",
+      "verify": "Verifiëren",
+      "referencesOnRequest": "Referenties op aanvraag beschikbaar",
+      "clickToEdit": "Klik om te bewerken",
+      "selectSectionAria": "Selecteer sectie {section}",
+      "editHeaderAria": "Persoonsgegevens en koptekst bewerken",
+      "portraitAlt": "Portret van {name}",
+      "personalDetailsLabel": "persoonsgegevens en koptekst",
+      "contactDetailsLabel": "contactgegevens",
+      "summarySectionLabel": "profielsamenvatting"
+    },
+    "skillProficiency": {
+      "foundational": "Basis",
+      "working": "Werkend",
+      "proficient": "Bedreven",
+      "expert": "Expert"
+    },
+    "languageProficiency": {
+      "Native": "Moedertaal",
+      "Bilingual": "Tweetalig",
+      "Full Professional": "Vloeiend zakelijk",
+      "Professional Working": "Professioneel",
+      "Limited Working": "Beperkt zakelijk",
+      "Elementary": "Basis"
+    },
+    "workMode": {
+      "remote": "Op afstand",
+      "hybrid": "Hybride",
+      "onsite": "Op locatie"
+    }
+  },
+  "coverLetterDocument": {
+    "recipientTitle": "Wervingsteam",
+    "salutation": "Geacht wervingsteam,",
+    "signOff": "Met vriendelijke groet,",
+    "rePrefix": "Betreft:",
+    "dateLabel": "Datum",
+    "applicantName": "Naam Sollicitant",
+    "placeholderOpening": "Graag spreek ik mijn sterke interesse uit in deze functie.",
+    "placeholderBody": "Mijn geverifieerde werkervaring sluit nauw aan bij de prioriteiten van uw team."
+  },
+  "sampleProfile": {
+    "fullName": "Elena Vance (Voorbeeldprofiel)",
+    "location": "Zürich, Zwitserland",
+    "photoAlt": "Voorbeeldportret",
+    "headline": "Staff Design Engineer & Productsysteemarchitect",
+    "summary": "Staff Design Engineer met ruim 9 jaar ervaring op het snijvlak van redactionele typografie, toegankelijke React-componentarchitecturen en schaalbare SaaS-workflows. Leidde multi-brand design systems voor 4,2 mln maandelijkse actieve gebruikers, verminderde frontend-bundelregressies met 38% en realiseerde samen met productleiderschap meetbare retentiewinst.",
+    "workExperience": {
+      "exp1": {
+        "role": "Lead Design Engineer",
+        "location": "Zürich, Zwitserland",
+        "employmentType": "Voltijd",
+        "summary": "Technisch eindverantwoordelijke voor het centrale werkruimte-UI-platform, de design-tokenpipeline en het documentcanvas voor 120+ productengineers.",
+        "highlight1": "Ontwierp een WCAG 2.1 AA-componentbibliotheek in React 19 en TypeScript, waarmee UI-defectmeldingen met 44% daalden over 14 productteams.",
+        "highlight2": "Herbouwde de live documentvoorbeeld-engine met deterministische CSS-printvellen, waardoor de PDF-renderlatentie daalde van 2,4 s naar 480 ms.",
+        "highlight3": "Zette geautomatiseerde visuele regressie- en toegankelijkheidscontroles op in CI met 99,4% naleving.",
+        "metric1": "44% minder UI-fouten",
+        "metric2": "480 ms renderlatentie",
+        "metric3": "4,2 mln MAU"
+      },
+      "exp2": {
+        "role": "Senior Productontwerper & Frontend-ingenieur",
+        "location": "Berlijn, Duitsland",
+        "employmentType": "Voltijd",
+        "summary": "Verantwoordelijk voor de redactionele opmaakstudio en de schrijfomgeving voor onafhankelijke print- en digitale tijdschriften.",
+        "highlight1": "Lanceerde een duale print/web-typografie-inspector die betaalde studioconversies jaar-op-jaar met 27% verhoogde.",
+        "highlight2": "Bouwde toetsenbordgerichte commandopaletten en toegankelijke sectieherordening, waardoor redacteuren 31% sneller werkten.",
+        "metric1": "+27% conversie",
+        "metric2": "31% sneller redigeren"
+      },
+      "exp3": {
+        "role": "UI-ontwikkelaar",
+        "location": "Amsterdam, Nederland",
+        "employmentType": "Voltijd",
+        "summary": "Ontwikkelde datarijke financiële telemetriedashboards met strikte toetsenbordtoegankelijkheid en responsieve indelingen.",
+        "highlight1": "Leverde modulaire tabel- en filterprimitieven voor 50.000+ rijen met een interactielatentie onder 50 ms.",
+        "highlight2": "Standaardiseerde grafiekpaletten voor kleurenblindheid over 18 zakelijke weergaven.",
+        "metric1": "50.000+ rijen <50 ms",
+        "metric2": "18 zakelijke weergaven"
+      }
+    },
+    "education": {
+      "edu1": {
+        "degree": "M.Sc.",
+        "fieldOfStudy": "Informatica (Mens-Computerinteractie)",
+        "location": "Zürich, Zwitserland",
+        "honors": "Met Onderscheiding",
+        "coursework1": "Interactieve Systemen",
+        "coursework2": "Informatievisualisatie",
+        "coursework3": "Typesystemen"
+      },
+      "edu2": {
+        "degree": "B.Sc.",
+        "fieldOfStudy": "Industrieel Ontwerpen",
+        "location": "Delft, Nederland",
+        "honors": "Cum Laude",
+        "coursework1": "Redactionele Typografie",
+        "coursework2": "Ergonomie",
+        "coursework3": "Webengineering"
+      }
+    },
+    "skillCategories": {
+      "engineering": "Techniek",
+      "architecture": "Architectuur",
+      "design": "Ontwerp",
+      "quality": "Kwaliteit"
+    },
+    "skillNames": {
+      "designSystems": "Ontwerpsystemen",
+      "printTypography": "Printtypografie"
+    },
+    "certifications": {
+      "cert1Name": "IAAP Gecertificeerd Toegankelijkheidsprofessional (CPACC)"
+    },
+    "languages": {
+      "lang1": "Engels",
+      "lang2": "Duits",
+      "lang3": "Nederlands"
+    },
+    "projects": {
+      "proj1Role": "Maker & Beheerder",
+      "proj1Organization": "Open Source",
+      "proj1Summary": "Deterministische A4/Letter CSS-pagineringshulpmiddelen voor meerkoloms redactionele webdocumenten.",
+      "proj1Highlight1": "In gebruik bij ruim 1.400 ontwikkelaars zonder runtime-afhankelijkheden en met @page-printvalidatie."
+    },
+    "volunteer": {
+      "vol1Role": "Adviseur Toegankelijkheid",
+      "vol1Cause": "Digitale Inclusie",
+      "vol1Summary": "Kwartaal-WCAG-audits voor gemeentelijke webportalen met publiek belang.",
+      "vol1Highlight1": "Verminderde formulierfouten voor schermlezers met 70% op 5 publieke portalen."
+    },
+    "recommendations": {
+      "rec1AuthorTitle": "VP Techniek",
+      "rec1Relationship": "Direct Leidinggevende",
+      "rec1Quote": "Elena combineert het zeldzame oog van een redactioneel typograaf met robuuste frontend-systeemdiscipline."
+    },
+    "additionalSections": {
+      "add1Title": "Geselecteerde Lezingen & Publicaties",
+      "add1Item1Title": "Drukkwaliteit Precisie op het Moderne Web",
+      "add1Item1Subtitle": "SmashingConf Freiburg",
+      "add1Item1Description": "Keynote over @page-regels, tabulaire cijfers en verliesvrije browser-naar-PDF-weergave."
+    }
+  }
+}

@@ -1,0 +1,368 @@
+@import "tailwindcss";
+@import "./scrollbars.css";
+
+:root {
+  /* Self-hosted offline @fontsource families */
+  --font-newsreader: 'Newsreader Variable', 'Newsreader';
+  --font-jakarta: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans';
+  --font-jetbrains-mono: 'JetBrains Mono Variable', 'JetBrains Mono';
+  --font-inter: 'Inter Variable', 'Inter';
+  --font-dm-sans: 'DM Sans Variable', 'DM Sans';
+  --font-source-sans: 'Source Sans 3 Variable', 'Source Sans 3';
+  --font-ibm-plex: 'IBM Plex Sans';
+  --font-playfair: 'Playfair Display Variable', 'Playfair Display';
+  --font-merriweather: 'Merriweather';
+  --font-lora: 'Lora Variable', 'Lora';
+  --font-libre-baskerville: 'Libre Baskerville';
+  --font-space-grotesk: 'Space Grotesk Variable', 'Space Grotesk';
+  --font-montserrat: 'Montserrat Variable', 'Montserrat';
+  --font-lato: 'Lato';
+  --font-raleway: 'Raleway Variable', 'Raleway';
+  --font-roboto: 'Roboto';
+  --font-fraunces: 'Fraunces Variable', 'Fraunces';
+  --font-cormorant-garamond: 'Cormorant Garamond Variable', 'Cormorant Garamond';
+  --font-instrument-serif: 'Instrument Serif';
+  --font-bodoni-moda: 'Bodoni Moda Variable', 'Bodoni Moda';
+  --font-cinzel: 'Cinzel Variable', 'Cinzel';
+  --font-syne: 'Syne Variable', 'Syne';
+  --font-bricolage-grotesque: 'Bricolage Grotesque Variable', 'Bricolage Grotesque';
+  --font-sora: 'Sora Variable', 'Sora';
+  --font-outfit: 'Outfit Variable', 'Outfit';
+  --font-urbanist: 'Urbanist Variable', 'Urbanist';
+  --font-archivo: 'Archivo Variable', 'Archivo';
+  --font-manrope: 'Manrope Variable', 'Manrope';
+  --font-figtree: 'Figtree Variable', 'Figtree';
+  --font-work-sans: 'Work Sans Variable', 'Work Sans';
+  --font-poppins: 'Poppins';
+  --font-fira-code: 'Fira Code Variable', 'Fira Code';
+
+  /* Archival Sage Light Default Palette */
+  --bg-canvas: #F2F5F3;
+  --bg-desk: #E6ECE8;
+  --bg-tray: #F8FAF9;
+  --bg-tile: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --overlay-scrim: rgba(19, 28, 24, 0.45);
+
+  --border-hairline: #DCE4DF;
+  --border-strong: #C6D3CC;
+
+  --ink-primary: #131C18;
+  --ink-secondary: #3F4E47;
+  --ink-muted: #5F6F67;
+
+  --accent: #1B4332;
+  --accent-hover: #143326;
+  --accent-tint: #E6EFEA;
+  --accent-ink: #FFFFFF;
+  --accent-fg: #1B4332;
+
+  --semantic-success: #15803D;
+  --semantic-success-bg: #ECFDF5;
+  --semantic-warning: #B45309;
+  --semantic-warning-bg: #FFFBEB;
+  --semantic-danger: #B91C1C;
+  --semantic-danger-solid: #B91C1C;
+  --semantic-danger-bg: #FEF2F2;
+  --semantic-info: #1D4ED8;
+  --semantic-info-bg: #EFF6FF;
+
+  --shadow-tile: 0 1px 2px rgba(24, 22, 19, 0.04);
+  --shadow-elevated: 0 12px 32px -8px rgba(24, 22, 19, 0.12), 0 2px 6px rgba(24, 22, 19, 0.05);
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  /* Botanical Slate Dark Theme */
+  --bg-canvas: #0E1412;
+  --bg-desk: #111815;
+  --bg-tray: #141C19;
+  --bg-tile: #1A231F;
+  --bg-elevated: #212C27;
+  --overlay-scrim: rgba(6, 10, 8, 0.68);
+
+  --border-hairline: #293630;
+  --border-strong: #374840;
+
+  --ink-primary: #EFF3F0;
+  --ink-secondary: #C1CCC6;
+  --ink-muted: #93A39B;
+
+  --accent: #2F7A58;
+  --accent-hover: #256447;
+  --accent-tint: #172B22;
+  --accent-ink: #FFFFFF;
+  --accent-fg: #6EE7B7;
+
+  --semantic-success: #4ADE80;
+  --semantic-success-bg: rgba(21, 128, 61, 0.18);
+  --semantic-warning: #FBBF24;
+  --semantic-warning-bg: rgba(180, 83, 9, 0.2);
+  --semantic-danger: #F87171;
+  --semantic-danger-solid: #B91C1C;
+  --semantic-danger-bg: rgba(185, 28, 28, 0.22);
+  --semantic-info: #60A5FA;
+  --semantic-info-bg: rgba(29, 78, 216, 0.2);
+
+  --shadow-tile: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-elevated: 0 14px 36px -8px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-tray: var(--bg-tray);
+  --color-tile: var(--bg-tile);
+  --color-elevated: var(--bg-elevated);
+
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-fg: var(--accent-fg);
+
+  --color-success: var(--semantic-success);
+  --color-warning: var(--semantic-warning);
+  --color-danger: var(--semantic-danger);
+  --color-danger-solid: var(--semantic-danger-solid);
+  --color-info: var(--semantic-info);
+
+  --font-display: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[role="switch"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+/* Touch ergonomics: comfortable 44px hit areas on coarse pointers */
+@media (pointer: coarse) {
+  button:not([data-touch-compact]),
+  [role="tab"],
+  [role="menuitem"],
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+  select {
+    min-height: 44px;
+  }
+
+  [data-touch-target="icon"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="switch"],
+  [role="tab"],
+  [role="menuitem"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Mobile Safari never auto-zooms on focus when fields are at least 16px */
+@layer base {
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Editorial Print Atelier Specimen Framing */
+.atelier-sheet-frame {
+  position: relative;
+  background-image:
+    linear-gradient(to right, var(--border-strong) 12px, transparent 12px),
+    linear-gradient(to bottom, var(--border-strong) 12px, transparent 12px),
+    linear-gradient(to left, var(--border-strong) 12px, transparent 12px),
+    linear-gradient(to bottom, var(--border-strong) 12px, transparent 12px),
+    linear-gradient(to right, var(--border-strong) 12px, transparent 12px),
+    linear-gradient(to top, var(--border-strong) 12px, transparent 12px),
+    linear-gradient(to left, var(--border-strong) 12px, transparent 12px),
+    linear-gradient(to top, var(--border-strong) 12px, transparent 12px);
+  background-repeat: no-repeat;
+  background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+  background-position:
+    top 6px left 6px,
+    top 6px left 6px,
+    top 6px right 6px,
+    top 6px right 6px,
+    bottom 6px left 6px,
+    bottom 6px left 6px,
+    bottom 6px right 6px,
+    bottom 6px right 6px;
+}
+
+.atelier-paper-elevation {
+  box-shadow:
+    0 18px 42px -12px rgba(24, 22, 19, 0.16),
+    0 4px 12px -2px rgba(24, 22, 19, 0.06),
+    0 0 0 1px var(--border-hairline);
+}
+
+[data-theme="dark"] .atelier-paper-elevation {
+  box-shadow:
+    0 20px 48px -10px rgba(0, 0, 0, 0.55),
+    0 4px 12px -2px rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--border-strong);
+}
+
+/* Focus ring, text selection & caret calibration */
+@layer base {
+  ::selection {
+    background-color: var(--accent-tint);
+    color: var(--accent-fg);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--accent);
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+@keyframes atelier-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.atelier-progress-bar {
+  animation: atelier-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Reduced motion preference (preserve state transitions cleanly) */
+@media (prefers-reduced-motion: reduce) {
+  .atelier-progress-bar {
+    transform: translateX(0);
+    width: 100%;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Editorial Print / PDF Page Helpers */
+@page {
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #181613 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+
+  .print-heading-keep {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

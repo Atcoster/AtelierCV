@@ -1,0 +1,70 @@
+/* Sleek theme-aware scrollbars across Archival Light & Slate Studio Dark */
+
+:root {
+  color-scheme: light;
+  --scrollbar-thumb: rgba(19, 28, 24, 0.18);
+  --scrollbar-thumb-hover: rgba(19, 28, 24, 0.34);
+  --scrollbar-thumb-active: rgba(27, 67, 50, 0.56);
+  --scrollbar-track: transparent;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --scrollbar-thumb: rgba(239, 243, 240, 0.16);
+  --scrollbar-thumb-hover: rgba(239, 243, 240, 0.32);
+  --scrollbar-thumb-active: rgba(110, 231, 183, 0.54);
+  --scrollbar-track: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+textarea::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "cvDocument": {
+    "sections": {
+      "summary": "Profil Professionnel",
+      "workExperience": "Expérience Professionnelle",
+      "education": "Formation",
+      "skills": "Compétences",
+      "projects": "Projets",
+      "certifications": "Certifications",
+      "languages": "Langues",
+      "volunteer": "Bénévolat",
+      "recommendations": "Recommandations",
+      "additionalSections": "Informations Complémentaires",
+      "keyAchievements": "Réalisations Clés",
+      "strengths": "Points Forts",
+      "myTime": "Répartition du Temps",
+      "lifePhilosophy": "Philosophie Professionnelle",
+      "interests": "Centres d'Intérêt",
+      "contact": "Contact",
+      "references": "Références"
+    },
+    "present": "Présent",
+    "verified": "Vérifié",
+    "yourName": "Votre Nom",
+    "pageOf": "Page {current} sur {total}",
+    "contacts": {
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "location": "Localisation",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portfolio",
+      "website": "Site web"
+    },
+    "micro": {
+      "coreSkillGroup": "Clé",
+      "stack": "Stack :",
+      "grade": "Note :",
+      "atConnector": "chez",
+      "credentialId": "ID de certification",
+      "issuedBy": "Délivré par",
+      "verify": "Vérifier",
+      "referencesOnRequest": "Références disponibles sur demande",
+      "clickToEdit": "Cliquer pour modifier",
+      "selectSectionAria": "Sélectionner la section {section}",
+      "editHeaderAria": "Modifier les coordonnées et l’en-tête",
+      "portraitAlt": "Portrait de {name}",
+      "personalDetailsLabel": "coordonnées et en-tête",
+      "contactDetailsLabel": "coordonnées",
+      "summarySectionLabel": "section profil"
+    },
+    "skillProficiency": {
+      "foundational": "Notions",
+      "working": "Intermédiaire",
+      "proficient": "Confirmé",
+      "expert": "Expert"
+    },
+    "languageProficiency": {
+      "Native": "Langue maternelle",
+      "Bilingual": "Bilingue",
+      "Full Professional": "Maîtrise professionnelle",
+      "Professional Working": "Professionnel",
+      "Limited Working": "Intermédiaire",
+      "Elementary": "Élémentaire"
+    },
+    "workMode": {
+      "remote": "Télétravail",
+      "hybrid": "Hybride",
+      "onsite": "Sur site"
+    }
+  },
+  "coverLetterDocument": {
+    "recipientTitle": "Équipe de recrutement",
+    "salutation": "Madame, Monsieur,",
+    "signOff": "Cordialement,",
+    "rePrefix": "Objet :",
+    "dateLabel": "Date",
+    "applicantName": "Nom du Candidat",
+    "placeholderOpening": "Je vous écris pour vous faire part de mon vif intérêt pour cette opportunité.",
+    "placeholderBody": "Mon parcours professionnel vérifié répond étroitement aux priorités de votre équipe."
+  },
+  "sampleProfile": {
+    "fullName": "Elena Vance (Profil de Démonstration)",
+    "location": "Zurich, Suisse",
+    "photoAlt": "Emplacement portrait d’exemple",
+    "headline": "Staff Design Engineer & Architecte Systèmes Produit",
+    "summary": "Staff Design Engineer avec plus de 9 ans d’expérience à la croisée de la typographie éditoriale, des architectures de composants React accessibles et des flux SaaS à fort volume. A piloté des design systems multimarques servant 4,2 M d’utilisateurs actifs mensuels, réduit de 38 % les régressions de bundle frontend et collaboré avec la direction produit pour accroître durablement la rétention.",
+    "workExperience": {
+      "exp1": {
+        "role": "Ingénieure Design Principale",
+        "location": "Zurich, Suisse",
+        "employmentType": "Temps plein",
+        "summary": "Responsable technique de la plateforme UI centrale, du pipeline de design tokens et du canevas d’édition utilisé par plus de 120 ingénieurs produit.",
+        "highlight1": "Conçu une bibliothèque de composants WCAG 2.1 AA en React 19 et TypeScript, réduisant de 44 % les tickets de défauts UI sur 14 équipes produit.",
+        "highlight2": "Refondu le moteur d’aperçu documentaire en temps réel avec feuilles d’impression CSS déterministes, abaissant la latence PDF de 2,4 s à 480 ms.",
+        "highlight3": "Instauré des contrôles automatisés de régression visuelle et d’accessibilité en CI avec un taux de conformité de 99,4 %.",
+        "metric1": "44 % de défauts UI en moins",
+        "metric2": "480 ms de latence",
+        "metric3": "4,2 M MAU"
+      },
+      "exp2": {
+        "role": "Senior Product Designer & Ingénieure Frontend",
+        "location": "Berlin, Allemagne",
+        "employmentType": "Temps plein",
+        "summary": "Responsable du studio de mise en page éditoriale et de l’espace de rédaction longue pour des magazines imprimés et numériques indépendants.",
+        "highlight1": "Déployé un inspecteur typographique mixte imprimé/web augmentant de 27 % sur un an les conversions payantes du studio.",
+        "highlight2": "Développé des palettes de commandes clavier et une réorganisation accessible des sections, accélérant la rédaction de 31 %.",
+        "metric1": "+27 % de conversion",
+        "metric2": "31 % plus rapide"
+      },
+      "exp3": {
+        "role": "Ingénieure UI",
+        "location": "Amsterdam, Pays-Bas",
+        "employmentType": "Temps plein",
+        "summary": "Développé des tableaux de bord de télémétrie financière haute densité avec accessibilité clavier stricte et mises en page responsives.",
+        "highlight1": "Livré des composants modulaires de tableaux et filtres gérant plus de 50 000 lignes avec une latence d’interaction inférieure à 50 ms.",
+        "highlight2": "Standardisé les palettes de graphiques compatibles daltonisme sur 18 vues d’entreprise.",
+        "metric1": "50 000+ lignes <50 ms",
+        "metric2": "18 vues entreprise"
+      }
+    },
+    "education": {
+      "edu1": {
+        "degree": "M.Sc.",
+        "fieldOfStudy": "Informatique (Interaction Homme-Machine)",
+        "location": "Zurich, Suisse",
+        "honors": "Avec Distinction",
+        "coursework1": "Systèmes Interactifs",
+        "coursework2": "Visualisation de Données",
+        "coursework3": "Systèmes de Types"
+      },
+      "edu2": {
+        "degree": "B.Sc.",
+        "fieldOfStudy": "Ingénierie du Design Industriel",
+        "location": "Delft, Pays-Bas",
+        "honors": "Cum Laude",
+        "coursework1": "Typographie Éditoriale",
+        "coursework2": "Facteurs Humains",
+        "coursework3": "Ingénierie Web"
+      }
+    },
+    "skillCategories": {
+      "engineering": "Ingénierie",
+      "architecture": "Architecture",
+      "design": "Design",
+      "quality": "Qualité"
+    },
+    "skillNames": {
+      "designSystems": "Systèmes de design",
+      "printTypography": "Typographie Imprimée"
+    },
+    "certifications": {
+      "cert1Name": "Professionnelle Certifiée en Accessibilité IAAP (CPACC)"
+    },
+    "languages": {
+      "lang1": "Anglais",
+      "lang2": "Allemand",
+      "lang3": "Néerlandais"
+    },
+    "projects": {
+      "proj1Role": "Créatrice & Mainteneuse",
+      "proj1Organization": "Open Source",
+      "proj1Summary": "Utilitaires déterministes de pagination CSS A4/Letter pour documents web éditoriaux multicolonnes.",
+      "proj1Highlight1": "Adopté par plus de 1 400 développeurs sans dépendance runtime et avec validation d’impression @page."
+    },
+    "volunteer": {
+      "vol1Role": "Conseillère en Accessibilité",
+      "vol1Cause": "Inclusion Numérique",
+      "vol1Summary": "Audits WCAG trimestriels pour des portails web municipaux d’intérêt général.",
+      "vol1Highlight1": "Réduit de 70 % les erreurs de formulaires pour lecteurs d’écran sur 5 portails civiques."
+    },
+    "recommendations": {
+      "rec1AuthorTitle": "VP Ingénierie",
+      "rec1Relationship": "Responsable Direct",
+      "rec1Quote": "Elena allie le regard rare d’une typographe éditoriale à une rigueur d’ingénierie frontend de niveau système."
+    },
+    "additionalSections": {
+      "add1Title": "Conférences & Publications Sélectionnées",
+      "add1Item1Title": "Précision Qualité Imprimerie sur le Web Moderne",
+      "add1Item1Subtitle": "SmashingConf Fribourg",
+      "add1Item1Description": "Conférence d’ouverture sur les règles @page, les chiffres tabulaires et le rendu PDF sans perte depuis le navigateur."
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "cvDocument": {
+    "sections": {
+      "summary": "Berufsprofil",
+      "workExperience": "Berufserfahrung",
+      "education": "Ausbildung",
+      "skills": "Kompetenzen",
+      "projects": "Projekte",
+      "certifications": "Zertifizierungen",
+      "languages": "Sprachen",
+      "volunteer": "Ehrenamt",
+      "recommendations": "Referenzen",
+      "additionalSections": "Weitere Angaben",
+      "keyAchievements": "Wichtigste Erfolge",
+      "strengths": "Stärken",
+      "myTime": "Zeitverteilung",
+      "lifePhilosophy": "Arbeitsphilosophie",
+      "interests": "Interessen",
+      "contact": "Kontakt",
+      "references": "Referenzen"
+    },
+    "present": "Heute",
+    "verified": "Verifiziert",
+    "yourName": "Ihr Name",
+    "pageOf": "Seite {current} von {total}",
+    "contacts": {
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "location": "Standort",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portfolio",
+      "website": "Webseite"
+    },
+    "micro": {
+      "coreSkillGroup": "Kern",
+      "stack": "Technologien:",
+      "grade": "Note:",
+      "atConnector": "bei",
+      "credentialId": "Zertifikats-ID",
+      "issuedBy": "Ausgestellt von",
+      "verify": "Verifizieren",
+      "referencesOnRequest": "Referenzen auf Anfrage verfügbar",
+      "clickToEdit": "Zum Bearbeiten klicken",
+      "selectSectionAria": "Bereich {section} auswählen",
+      "editHeaderAria": "Persönliche Daten und Kopfzeile bearbeiten",
+      "portraitAlt": "Porträt von {name}",
+      "personalDetailsLabel": "persönliche Daten und Kopfzeile",
+      "contactDetailsLabel": "Kontaktdaten",
+      "summarySectionLabel": "Berufsprofil-Bereich"
+    },
+    "skillProficiency": {
+      "foundational": "Grundkenntnisse",
+      "working": "Praxiserprobt",
+      "proficient": "Fundiert",
+      "expert": "Experte"
+    },
+    "languageProficiency": {
+      "Native": "Muttersprache",
+      "Bilingual": "Zweisprachig",
+      "Full Professional": "Verhandlungssicher",
+      "Professional Working": "Berufssicher",
+      "Limited Working": "Grundlegende Praxis",
+      "Elementary": "Grundkenntnisse"
+    },
+    "workMode": {
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "onsite": "Vor Ort"
+    }
+  },
+  "coverLetterDocument": {
+    "recipientTitle": "Recruiting-Team",
+    "salutation": "Sehr geehrtes Recruiting-Team,",
+    "signOff": "Mit freundlichen Grüßen,",
+    "rePrefix": "Betreff:",
+    "dateLabel": "Datum",
+    "applicantName": "Name der Bewerbung",
+    "placeholderOpening": "Hiermit bekunde ich mein großes Interesse an dieser Position.",
+    "placeholderBody": "Mein verifizierter Werdegang passt hervorragend zu den Schwerpunkten Ihres Teams."
+  },
+  "sampleProfile": {
+    "fullName": "Elena Vance (Beispielprofil)",
+    "location": "Zürich, Schweiz",
+    "photoAlt": "Beispiel-Porträtplatzhalter",
+    "headline": "Staff Design Engineer & Produkt-Systemarchitektin",
+    "summary": "Staff Design Engineer mit über 9 Jahren Erfahrung an der Schnittstelle von redaktioneller Typografie, barrierefreien React-Komponentenarchitekturen und leistungsstarken SaaS-Workflows. Leitete markenübergreifende Design-Systeme für 4,2 Mio. monatlich aktive Nutzer, reduzierte Frontend-Bundle-Regressionen um 38 % und erzielte gemeinsam mit der Produktleitung messbare Zuwächse bei der Nutzerbindung.",
+    "workExperience": {
+      "exp1": {
+        "role": "Lead Design Engineer",
+        "location": "Zürich, Schweiz",
+        "employmentType": "Vollzeit",
+        "summary": "Technische Leitung für die zentrale Workspace-UI-Plattform, die Design-Token-Pipeline und den Dokumenten-Editor für über 120 Produktentwickler.",
+        "highlight1": "Entwarf eine WCAG-2.1-AA-Komponentenbibliothek in React 19 und TypeScript und senkte UI-Fehlermeldungen über 14 Produktteams hinweg um 44 %.",
+        "highlight2": "Entwickelte die Live-Dokumentenvorschau mit deterministischen CSS-Druckbögen neu und verkürzte die PDF-Renderlatenz von 2,4 s auf 480 ms.",
+        "highlight3": "Etablierte automatisierte visuelle Regressions- und Barrierefreiheitsprüfungen in der CI bei 99,4 % Konformität.",
+        "metric1": "44 % weniger UI-Fehler",
+        "metric2": "480 ms Renderlatenz",
+        "metric3": "4,2 Mio. MAU"
+      },
+      "exp2": {
+        "role": "Senior Produktdesignerin & Frontend-Ingenieurin",
+        "location": "Berlin, Deutschland",
+        "employmentType": "Vollzeit",
+        "summary": "Verantwortlich für das redaktionelle Layout-Studio und die Langform-Autorenumgebung für unabhängige Print- und Digitalmagazine.",
+        "highlight1": "Veröffentlichte einen dualen Print-/Web-Typografie-Inspektor, der die bezahlten Studio-Konversionen im Jahresvergleich um 27 % steigerte.",
+        "highlight2": "Entwickelte tastaturzentrierte Befehlspaletten und barrierefreies Umsortieren von Abschnitten für 31 % schnelleres Arbeiten.",
+        "metric1": "+27 % Konversion",
+        "metric2": "31 % schnelleres Editieren"
+      },
+      "exp3": {
+        "role": "UI Engineer",
+        "location": "Amsterdam, Niederlande",
+        "employmentType": "Vollzeit",
+        "summary": "Entwickelte hochverdichtete Finanz-Telemetrie-Dashboards mit strikter Tastaturbedienbarkeit und responsiven Layouts.",
+        "highlight1": "Lieferte modulare Tabellen- und Filterkomponenten für über 50.000 Zeilen mit unter 50 ms Interaktionslatenz.",
+        "highlight2": "Standardisierte Diagramm-Farbpaletten für Farbsehschwächen in 18 Enterprise-Ansichten.",
+        "metric1": "50.000+ Zeilen <50 ms",
+        "metric2": "18 Enterprise-Ansichten"
+      }
+    },
+    "education": {
+      "edu1": {
+        "degree": "M.Sc.",
+        "fieldOfStudy": "Informatik (Mensch-Computer-Interaktion)",
+        "location": "Zürich, Schweiz",
+        "honors": "Mit Auszeichnung",
+        "coursework1": "Interaktive Systeme",
+        "coursework2": "Informationsvisualisierung",
+        "coursework3": "Typsysteme"
+      },
+      "edu2": {
+        "degree": "B.Sc.",
+        "fieldOfStudy": "Industriedesign & Technik",
+        "location": "Delft, Niederlande",
+        "honors": "Cum Laude",
+        "coursework1": "Redaktionelle Typografie",
+        "coursework2": "Ergonomie",
+        "coursework3": "Web-Engineering"
+      }
+    },
+    "skillCategories": {
+      "engineering": "Engineering",
+      "architecture": "Architektur",
+      "design": "Design",
+      "quality": "Qualität"
+    },
+    "skillNames": {
+      "designSystems": "Design-Systeme",
+      "printTypography": "Drucktypografie"
+    },
+    "certifications": {
+      "cert1Name": "IAAP-zertifizierte Fachkraft für Barrierefreiheit (CPACC)"
+    },
+    "languages": {
+      "lang1": "Englisch",
+      "lang2": "Deutsch",
+      "lang3": "Niederländisch"
+    },
+    "projects": {
+      "proj1Role": "Autorin & Maintainerin",
+      "proj1Organization": "Open Source",
+      "proj1Summary": "Deterministische A4-/Letter-CSS-Paginierungswerkzeuge für mehrspaltige redaktionelle Webdokumente.",
+      "proj1Highlight1": "Von über 1.400 Entwicklern genutzt — ohne Laufzeitabhängigkeiten und mit @page-Druckvalidierung."
+    },
+    "volunteer": {
+      "vol1Role": "Beraterin für Barrierefreiheit",
+      "vol1Cause": "Digitale Teilhabe",
+      "vol1Summary": "Vierteljährliche WCAG-Audits für gemeinnützige kommunale Webportale.",
+      "vol1Highlight1": "Senkte Screenreader-Formularfehler auf 5 Bürgerportalen um 70 %."
+    },
+    "recommendations": {
+      "rec1AuthorTitle": "VP Entwicklung",
+      "rec1Relationship": "Direkter Vorgesetzter",
+      "rec1Quote": "Elena verbindet den seltenen Blick einer redaktionellen Typografin mit konsequenter Frontend-Systemarchitektur."
+    },
+    "additionalSections": {
+      "add1Title": "Ausgewählte Vorträge & Publikationen",
+      "add1Item1Title": "Druckreife Präzision im modernen Web",
+      "add1Item1Subtitle": "SmashingConf Freiburg",
+      "add1Item1Description": "Keynote zu @page-Regeln, Tabellenziffern und verlustfreiem Browser-zu-PDF-Rendering."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ateliercv-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "description": "AtelierCV Desktop Studio — local-first CV builder & career workspace for Windows, macOS, and Linux.",
+  "author": "AtelierCV Contributors",
+  "license": "MIT",
+  "scripts": {
+    "prepare:bundle": "node scripts/prepare-bundle.mjs",
+    "start": "npm run prepare:bundle && electron .",
+    "pack": "npm run prepare:bundle && electron-builder --dir --config electron-builder.yml",
+    "dist:win": "npm run prepare:bundle && electron-builder --win --config electron-builder.yml",
+    "dist:mac": "npm run prepare:bundle && electron-builder --mac --config electron-builder.yml",
+    "dist:linux": "npm run prepare:bundle && electron-builder --linux --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

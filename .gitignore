@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build output
+dist/
+out/
+build/
+*.tsbuildinfo
+
+# Local environment & hygiene files (never commit real secrets)
+.env*
+!.env.example
+.hygiene-blocklist.local
+*.pem
+*.key
+
+# Local SQLite databases & uploaded user files
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+data/uploads/
+data/exports/
+
+# Local AI agent workspace config
+.agents/
+skills-lock.json
+
+# Testing & logs
+coverage
+playwright-report/
+test-results/
+.tmp/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Electron desktop build artifacts
+desktop/node_modules/
+desktop/app-bundle/
+desktop/release/

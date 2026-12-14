@@ -1,0 +1,33 @@
+name: Feature Request
+description: Suggest an improvement, new template style, locale, or workflow capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Share your idea for improving AtelierCV!
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or goal
+      description: What workflow pain point or goal does this feature address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this working (UI, export behavior, self-hosting config, etc.).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional workarounds or alternative designs you considered.
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be interested in submitting a PR for this feature.
