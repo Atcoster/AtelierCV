@@ -1,0 +1,24 @@
+{
+  "name": "AtelierCV Studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [3000, 3001],
+  "portsAttributes": {
+    "3000": {
+      "label": "AtelierCV Studio",
+      "onAutoForward": "openBrowser"
+    },
+    "3001": {
+      "label": "AtelierCV API",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "corepack enable && pnpm install --frozen-lockfile",
+  "postAttachCommand": "pnpm dev",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

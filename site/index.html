@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F2EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+    <title>AtelierCV — Local-First Editorial CV &amp; Career Studio</title>
+    <meta
+      name="description"
+      content="Open-source, local-first editorial CV builder, cover letter studio, 51 print templates, and Kanban application tracker powered by SQLite, React 19, and Hono."
+    />
+    <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('atelier-site-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <img src="./assets/logo.webp" alt="" width="34" height="34" decoding="async" />
+          <span>AtelierCV</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#showcase">Showcase</a>
+          <a href="#features">Features</a>
+          <a href="#run">Run It</a>
+          <a href="https://github.com/Atcoster/AtelierCV" target="_blank" rel="noreferrer">GitHub</a>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            aria-label="Switch color theme"
+            aria-pressed="false"
+            title="Switch color theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-meta">
+            <span class="version-pill" id="release-badge">v0.9.0</span>
+            <span class="meta-note">MIT Open Source &middot; Local SQLite &middot; Zero Telemetry</span>
+          </div>
+
+          <h1>Precision editorial CVs, built locally on your machine.</h1>
+
+          <p class="hero-lead">
+            AtelierCV is a local-first career studio for crafting print-grade A4 and US Letter CVs,
+            tailored cover letters, and tracked job applications. Keep your career history private in
+            one SQLite database, connect local Ollama or your own API key, or run 100% offline.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://codespaces.new/Atcoster/AtelierCV?quickstart=1"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3" />
+              </svg>
+              Run Live in Browser
+            </a>
+            <a class="btn btn-secondary" href="#run">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Download Desktop
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/Atcoster/AtelierCV"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View Repository
+            </a>
+          </div>
+
+          <dl class="facts-strip" aria-label="Studio specifications">
+            <div>
+              <dt>Print Layouts</dt>
+              <dd class="tabular">51 CV &middot; 16 Letters</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>EN / ES / NL / DE / FR</dd>
+            </div>
+            <div>
+              <dt>Runtime</dt>
+              <dd class="tabular">Node 22 + SQLite</dd>
+            </div>
+            <div>
+              <dt>Live Sandbox</dt>
+              <dd>Private Codespace</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="showcase" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Inside the Print Studio</h2>
+            <p>Real screenshots from the application in Archival Light, Botanical Slate Dark, and 390px mobile.</p>
+          </div>
+
+          <div class="tablist" role="tablist" aria-label="Application screenshots" data-tabs="showcase">
+            <button type="button" role="tab" id="tab-dashboard" aria-selected="true" aria-controls="panel-showcase" data-shot="dashboard">
+              Dashboard
+            </button>
+            <button type="button" role="tab" id="tab-editor" aria-selected="false" aria-controls="panel-showcase" data-shot="editor">
+              CV Editor
+            </button>
+            <button type="button" role="tab" id="tab-templates" aria-selected="false" aria-controls="panel-showcase" data-shot="templates">
+              51 Templates
+            </button>
+            <button type="button" role="tab" id="tab-mobile" aria-selected="false" aria-controls="panel-showcase" data-shot="mobile">
+              Mobile Studio
+            </button>
+          </div>
+
+          <div id="panel-showcase" class="showcase-frame atelier-paper" role="tabpanel" aria-labelledby="tab-dashboard">
+            <img
+              id="showcase-img"
+              src="./screenshots/dashboard-light.png"
+              alt="AtelierCV studio dashboard with Recharts analytics and pipeline overview"
+              fetchpriority="high"
+            />
+            <p class="showcase-caption" id="showcase-caption">
+              Studio Dashboard with Recharts 3 analytics — switches automatically with the Light / Dark theme above.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section section-tinted">
+        <div class="container">
+          <div class="section-head">
+            <h2>Built for privacy, control, and clean print output</h2>
+            <p>Every workflow stays on your machine — no SaaS lock-in, no subscriptions, and zero telemetry.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" />
+                </svg>
+              </div>
+              <h3>Single Source of Truth in SQLite</h3>
+              <p>Store your verified roles, education, projects, and metrics once in local <code>node:sqlite</code> with AES-256-GCM key storage.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" x2="16" y1="13" y2="13" />
+                  <line x1="8" x2="16" y1="17" y2="17" />
+                </svg>
+              </div>
+              <h3>51 CV &amp; 16 Cover Letter Templates</h3>
+              <p>Split-screen editor with pixel-accurate Chromium PDF and DOCX exports for A4 and US Letter, plus a visual layout cloner.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <rect x="9" y="9" width="6" height="6" />
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+                </svg>
+              </div>
+              <h3>Local LLM, BYOK, or 100% Offline</h3>
+              <p>Connect Ollama, LM Studio, or llama.cpp, bring your own OpenAI/Anthropic/Gemini key, or stay completely deterministic offline.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="5" height="16" rx="1" />
+                  <rect x="10" y="4" width="5" height="11" rx="1" />
+                  <rect x="17" y="4" width="4" height="14" rx="1" />
+                </svg>
+              </div>
+              <h3>Connected Application Kanban</h3>
+              <p>Link each application to the exact tailored CV, cover letter, job match score, salary targets, and interview timeline.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h3>5 Languages &amp; Offline Fonts</h3>
+              <p>Full UI and section-heading localization in English, Spanish, Dutch, German, and French with bundled offline typography.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" x2="16" y1="21" y2="21" />
+                  <line x1="12" x2="12" y1="17" y2="21" />
+                </svg>
+              </div>
+              <h3>Desktop Apps, PWA &amp; Clipper</h3>
+              <p>Install natively on Windows, macOS, and Linux, run via Docker, and import profiles cleanly with the Chrome LinkedIn Clipper.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="run" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Run AtelierCV your way</h2>
+            <p>
+              GitHub Pages hosts this static guide, because AtelierCV runs a real Node.js + SQLite engine.
+              Launch an isolated browser sandbox in one click, install the Desktop app, or self-host locally.
+            </p>
+          </div>
+
+          <div class="tablist" role="tablist" aria-label="Ways to run AtelierCV" data-tabs="run">
+            <button type="button" role="tab" id="tab-codespaces" aria-selected="true" aria-controls="panel-codespaces">
+              Run in Browser (Codespaces)
+            </button>
+            <button type="button" role="tab" id="tab-desktop" aria-selected="false" aria-controls="panel-desktop">
+              Desktop App
+            </button>
+            <button type="button" role="tab" id="tab-docker" aria-selected="false" aria-controls="panel-docker">
+              Docker
+            </button>
+            <button type="button" role="tab" id="tab-local" aria-selected="false" aria-controls="panel-local">
+              Local Node / pnpm
+            </button>
+          </div>
+
+          <div id="panel-codespaces" class="run-panel" role="tabpanel" aria-labelledby="tab-codespaces">
+            <div class="run-split">
+              <div>
+                <h3>Private cloud sandbox in your browser</h3>
+                <p>
+                  GitHub Codespaces spins up your own isolated Node 22 container using your free GitHub
+                  account hours. Nobody else can see your CVs or SQLite database.
+                </p>
+                <ol class="steps-list">
+                  <li>Click <strong>Launch in GitHub Codespaces</strong> below.</li>
+                  <li>Wait ~1 minute while <code>pnpm install</code> sets up dependencies.</li>
+                  <li>Port <code>3000</code> opens AtelierCV automatically in a new browser tab.</li>
+                </ol>
+                <div class="panel-actions">
+                  <a
+                    class="btn btn-primary"
+                    href="https://codespaces.new/Atcoster/AtelierCV?quickstart=1"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Launch in GitHub Codespaces
+                  </a>
+                </div>
+              </div>
+              <div class="note-box">
+                <p class="note-title">Why not run directly inside GitHub Pages?</p>
+                <p>
+                  GitHub Pages can only serve static HTML files. AtelierCV stores your career history in
+                  local <code>node:sqlite</code>, encrypts API keys on the Node server, and exports PDFs
+                  with Chromium — so Codespaces or local install gives you the full engine.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-desktop" class="run-panel" role="tabpanel" aria-labelledby="tab-desktop" hidden>
+            <div class="desktop-header">
+              <div>
+                <h3>Native Desktop Installers <span class="tabular" id="desktop-version">(v0.9.0)</span></h3>
+                <p id="desktop-status">Checking GitHub Releases for Windows, macOS, and Linux packages…</p>
+              </div>
+              <a
+                class="btn btn-secondary"
+                id="all-releases-link"
+                href="https://github.com/Atcoster/AtelierCV/releases"
+                target="_blank"
+                rel="noreferrer"
+              >
+                All Releases
+              </a>
+            </div>
+
+            <div class="os-grid">
+              <article class="os-card" data-os="windows">
+                <div class="os-top">
+                  <h4>Windows</h4>
+                  <span class="os-ext" id="ext-win">.exe / NSIS</span>
+                </div>
+                <p id="file-win">Installer package via GitHub Releases</p>
+                <a
+                  id="dl-win"
+                  class="btn btn-secondary btn-block"
+                  href="https://github.com/Atcoster/AtelierCV/releases/latest"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get Windows Build
+                </a>
+              </article>
+
+              <article class="os-card" data-os="macos">
+                <div class="os-top">
+                  <h4>macOS</h4>
+                  <span class="os-ext" id="ext-mac">.dmg / .zip</span>
+                </div>
+                <p id="file-mac">Universal / Apple Silicon package via GitHub Releases</p>
+                <a
+                  id="dl-mac"
+                  class="btn btn-secondary btn-block"
+                  href="https://github.com/Atcoster/AtelierCV/releases/latest"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get macOS Build
+                </a>
+              </article>
+
+              <article class="os-card" data-os="linux">
+                <div class="os-top">
+                  <h4>Linux</h4>
+                  <span class="os-ext" id="ext-linux">.AppImage / .deb</span>
+                </div>
+                <p id="file-linux">AppImage &amp; Debian packages via GitHub Releases</p>
+                <a
+                  id="dl-linux"
+                  class="btn btn-secondary btn-block"
+                  href="https://github.com/Atcoster/AtelierCV/releases/latest"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get Linux Build
+                </a>
+              </article>
+            </div>
+          </div>
+
+          <div id="panel-docker" class="run-panel" role="tabpanel" aria-labelledby="tab-docker" hidden>
+            <h3>Self-host with Docker</h3>
+            <p>Pull the pre-built container or run Compose with persistent SQLite storage on port <code>3000</code>.</p>
+
+            <div class="code-card">
+              <div class="code-bar">
+                <span>Quick Container Run (PowerShell / Bash)</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-docker">Copy</button>
+              </div>
+              <pre><code id="cmd-docker">docker run -d --name ateliercv -p 3000:3000 -v ateliercv_data:/app/data ghcr.io/atcoster/ateliercv:latest</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-bar">
+                <span>Clone &amp; Docker Compose</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-compose">Copy</button>
+              </div>
+              <pre><code id="cmd-compose">git clone https://github.com/Atcoster/AtelierCV.git
+cd AtelierCV
+docker compose up -d</code></pre>
+            </div>
+          </div>
+
+          <div id="panel-local" class="run-panel" role="tabpanel" aria-labelledby="tab-local" hidden>
+            <h3>Run locally from source</h3>
+            <p>Requires Node.js <code>&gt;= 22.13.0</code> and <code>pnpm</code>. Opens the studio at <code>http://localhost:3000</code>.</p>
+
+            <div class="code-card">
+              <div class="code-bar">
+                <span>Terminal Commands</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-local">Copy</button>
+              </div>
+              <pre><code id="cmd-local">git clone https://github.com/Atcoster/AtelierCV.git
+cd AtelierCV
+pnpm install
+pnpm dev</code></pre>
+            </div>
+          </div>
+
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>AtelierCV &middot; MIT License &middot; Built for local-first career ownership.</p>
+        <div class="footer-links">
+          <a href="https://github.com/Atcoster/AtelierCV/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
+          <a href="https://github.com/Atcoster/AtelierCV/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Security</a>
+          <a href="https://github.com/Atcoster/AtelierCV/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing</a>
+          <a href="https://github.com/Atcoster/AtelierCV" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

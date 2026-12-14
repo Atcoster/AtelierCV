@@ -18,8 +18,10 @@
 [![5 Languages](https://img.shields.io/badge/Locales-EN_%7C_ES_%7C_NL_%7C_DE_%7C_FR-3F4E47.svg)](#features)
 [![Tests 320 Passing](https://img.shields.io/badge/Tests-52_Suites_%7C_320_Passing-15803D.svg)](#development-scripts)
 [![Download Desktop App](https://img.shields.io/badge/Desktop-Win_%7C_Mac_%7C_Linux-1B4332.svg)](docs/DESKTOP_AND_PWA.md)
+[![Live Showcase](https://img.shields.io/badge/Website-Live_Showcase-1B4332.svg)](https://atcoster.github.io/AtelierCV/)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Atcoster/AtelierCV?quickstart=1)
 
-[Overview](#overview) · [Download Desktop](docs/DESKTOP_AND_PWA.md) · [Screenshots](#screenshots) · [Features](#features) · [Quickstart](#quickstart) · [Tech Stack](#technology-stack) · [Architecture](#architecture-overview) · [Environment](#environment-variables) · [Contributing](CONTRIBUTING.md)
+[Live Page](https://atcoster.github.io/AtelierCV/) · [Run in Codespaces](https://codespaces.new/Atcoster/AtelierCV?quickstart=1) · [Overview](#overview) · [Download Desktop](docs/DESKTOP_AND_PWA.md) · [Screenshots](#screenshots) · [Features](#features) · [Quickstart](#quickstart) · [Tech Stack](#technology-stack) · [Architecture](#architecture-overview) · [Environment](#environment-variables) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
