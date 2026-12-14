@@ -1,6 +1,6 @@
 {
   "name": "atelier-cv",
-  "version": "0.1.0",
+  "version": "0.9.0",
   "description": "Self-hosted, local-first editorial CV builder, cover letter studio, and connected job application tracker powered by Vite+, React 19, Hono, and Node SQLite.",
   "license": "MIT",
   "author": "AtelierCV Contributors",

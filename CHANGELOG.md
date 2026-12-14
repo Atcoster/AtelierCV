@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 <!-- Release Please automatically manages upcoming version sections above [0.1.0]. -->
 
+## [0.9.0](https://github.com/Atcoster/AtelierCV/compare/atelier-cv-v0.1.0...atelier-cv-v0.9.0) (2026-12-14)
+
+
+### Features
+
+* initial public release of AtelierCV ([f3527eb](https://github.com/Atcoster/AtelierCV/commit/f3527eb926ebccc36204f2d0e4cb69bfe51dbff4))
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
