@@ -20,7 +20,7 @@ Thank you for your interest in contributing to **AtelierCV**! Whether you are fi
    pnpm install
    pnpm run setup:hooks
    ```
-   The `.githooks/pre-commit` and `.githooks/pre-push` hooks block personal emails, LinkedIn profile URLs, API secrets, local OS home paths, `.env`/SQLite files, and PNG metadata chunks before anything can leave your machine.
+   The `.githooks/pre-commit` and `.githooks/pre-push` hooks block personal emails, LinkedIn profile URLs, API secrets, local OS home paths, `.env`/SQLite files, and PNG metadata chunks before anything can leave your machine. By default, local hooks also require a `*@users.noreply.github.com` Git commit email to protect your personal email (override locally if needed with `ATELIER_ALLOW_REAL_GIT_EMAIL=1`).
 3. Configure local environment variables:
    ```bash
    cp .env.example .env.local

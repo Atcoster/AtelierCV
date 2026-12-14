@@ -96,7 +96,7 @@
   - **Installable PWA:** Install directly from Chrome, Edge, Brave, Arc, or macOS Safari (*Add to Dock*) via `manifest.webmanifest` and a privacy-safe shell Service Worker (`public/sw.js`) that never caches `/api/*` or `/print/*`.
   - **Desktop App (`desktop/`):** Packaged Electron desktop studio for **Windows (`.exe` + portable)**, **macOS (`arm64` + `x64` `.dmg`)**, and **Linux (`.AppImage` + `.deb`)** with built-in Chromium PDF printing, OS user-data SQLite storage, auto-generated local secrets, and automated builds via [`.github/workflows/release-desktop.yml`](.github/workflows/release-desktop.yml). See [docs/DESKTOP_AND_PWA.md](docs/DESKTOP_AND_PWA.md).
 - **5-Language Internationalization (`en`, `es`, `nl`, `de`, `fr`)**
-  - Full UI, document headings, localized dates/proficiencies, sample profiles, and exports across English, Spanish, Dutch, German, and French (across 6 domain JSON files / 21 namespaces).
+  - Full UI, document headings, localized dates/proficiencies, sample profiles, and exports across English, Spanish, Dutch, German, and French (across 6 domain JSON files / 22 namespaces).
 - **Local-First & Privacy-Preserving**
   - Opens straight into your local Studio Dashboard with zero login required by default (`AUTH_MODE=local`), or switches to full multi-user email/password accounts with one environment variable (`AUTH_MODE=accounts`).
   - Built on Node's native `node:sqlite` (`WAL` mode, 13 tables, 9 versioned migrations), 32 offline bundled `@fontsource` font packages (zero external font CDN requests), scrypt password hashing, and HTTP-only signed session cookies.
@@ -230,7 +230,8 @@ Copy [`.env.example`](.env.example) to `.env.local` (development) or `.env` (Doc
 | `pnpm lint` | Runs Oxlint + `<= 200`-line check + repository hygiene check |
 | `pnpm check` | Runs lint + line-cap + repository hygiene checks (`vp check`) |
 | `pnpm run check:lines` | Verifies every non-test `src/**/*.ts(x)` file is `<= 200` physical lines |
-| `pnpm run check:hygiene` | Scans tracked project files for leaked credentials or local machine paths |
+| `pnpm run check:hygiene` | Blocks real emails, LinkedIn URLs, secrets, local paths, private files, and image metadata |
+| `pnpm run setup:hooks` | Configures `.githooks/` pre-commit & pre-push privacy guards automatically |
 | `pnpm test` | Executes all Vitest unit and integration suites (`vp test run`) |
 | `pnpm run test:coverage` | Runs Vitest with V8 coverage reporting |
 | `pnpm run audit` | Runs `pnpm audit --audit-level=high` |

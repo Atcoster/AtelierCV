@@ -27,6 +27,7 @@ data
 coverage
 playwright-report
 test-results
+.tmp
 *.tsbuildinfo
 npm-debug.log*
 pnpm-debug.log*

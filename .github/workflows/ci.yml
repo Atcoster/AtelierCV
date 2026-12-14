@@ -40,6 +40,8 @@ jobs:
         run: pnpm run lint
 
       - name: Commit Hygiene & Email Guard
+        env:
+          ATELIER_ALLOW_REAL_GIT_EMAIL: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && '1' || '0' }}
         run: node scripts/check-repo-hygiene.mjs --ci-commits
 
       - name: Typecheck
