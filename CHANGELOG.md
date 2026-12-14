@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 <!-- Release Please automatically manages upcoming version sections above [0.1.0]. -->
 
+## [0.9.1](https://github.com/Atcoster/AtelierCV/compare/v0.9.0...v0.9.1) (2026-12-14)
+
+
+### Features
+
+* **pages:** add GitHub Pages showcase and Codespaces live runner ([#17](https://github.com/Atcoster/AtelierCV/issues/17)) ([7390949](https://github.com/Atcoster/AtelierCV/commit/7390949b352175c02aa4d34e2275b4b47e78c598))
+
+
+### Bug Fixes
+
+* **pages:** cache-bust styles and scripts on deploy ([#20](https://github.com/Atcoster/AtelierCV/issues/20)) ([7cfba03](https://github.com/Atcoster/AtelierCV/commit/7cfba038f67b3a574023a8671b5a1caee3bdd4c0))
+
 ## [0.9.0](https://github.com/Atcoster/AtelierCV/compare/v0.1.0...v0.9.0) (2026-12-14)
 
 
