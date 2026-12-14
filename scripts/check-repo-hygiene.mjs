@@ -38,6 +38,11 @@ const SYNTHETIC_EMAIL_DOMAINS = new Set([
   'users.noreply.github.com', 'noreply.github.com', 't.dev', 'test.dev', 'vance.dev', 'vance.io',
   'helvetia.dev', 'meier.ch', 'mueller.de', 'schneider.de', 'weiss.de', 'jansen.nl', 'stripe.com',
 ]);
+const ALLOWED_BOT_EMAILS = new Set([
+  'support@github.com',
+  'noreply@github.com',
+  'action@github.com',
+]);
 
 const LINKEDIN_RE = /(?:linkedin\.com\/(?:in|pub)\/|media\.licdn\.com\/dms\/image\/)([A-Za-z0-9._-]+)/gi;
 const SYNTHETIC_LINKEDIN_HANDLES = new Set([
@@ -204,9 +209,10 @@ function scanTextContent(label, content, blocklist, violations, { isTest = false
       EMAIL_RE.lastIndex = 0;
       let emailMatch;
       while ((emailMatch = EMAIL_RE.exec(line)) !== null) {
+        const fullEmail = emailMatch[0].toLowerCase();
         const domain = (emailMatch[1] || '').toLowerCase();
         const tld = (emailMatch[2] || '').toLowerCase();
-        if (ASSET_TLDS.has(tld)) continue;
+        if (ASSET_TLDS.has(tld) || ALLOWED_BOT_EMAILS.has(fullEmail)) continue;
         if (!SYNTHETIC_EMAIL_DOMAINS.has(domain)) {
           violations.push(`${label}:${lineNo} — non-synthetic email domain "@${domain}" detected [REDACTED]`);
         }
@@ -255,7 +261,7 @@ function inspectEntry(relPath, buf, blocklist, violations, sourceLabel = relPath
 
 function isSafeCommitEmail(email) {
   const lower = email.trim().toLowerCase();
-  return lower.endsWith('@users.noreply.github.com') || lower === 'noreply@github.com';
+  return lower.endsWith('@users.noreply.github.com') || ALLOWED_BOT_EMAILS.has(lower);
 }
 
 function checkConfiguredGitIdentity(blocklist, violations) {
