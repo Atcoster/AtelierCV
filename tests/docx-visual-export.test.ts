@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 import JSZip from 'jszip';
+
+const capturePrintPagesAsPngsMock = vi.hoisted(() => vi.fn());
+
+vi.mock('@/lib/export/playwright-capture', () => ({
+  capturePrintPagesAsPngs: capturePrintPagesAsPngsMock,
+}));
+
 import { exportCvToDocx, exportCvToDocxWithMeta } from '@/lib/export';
 import { packPagePngsIntoDocx } from '@/lib/export/docx/exact-visual';
 import { applyTemplateToDesign, SAMPLE_DEMO_PROFILE } from '@/lib/templates';
@@ -95,11 +102,21 @@ describe('Visual-Fidelity & ATS DOCX Exports', () => {
     expect(xml).toContain('<w:pageBreakBefore/>');
 
     vi.stubEnv('PORT', '59998');
+    capturePrintPagesAsPngsMock.mockReset();
+    capturePrintPagesAsPngsMock.mockRejectedValueOnce(
+      new Error('Playwright PNG capture failed: net::ERR_CONNECTION_REFUSED'),
+    );
     try {
       const offlineExact = await exportCvToDocxWithMeta(makeTestCv('premium-nordic-slate'), {
         mode: 'exact',
         baseUrls: ['http://127.0.0.1:59999'],
       });
+      expect(capturePrintPagesAsPngsMock).toHaveBeenCalledTimes(1);
+      expect(capturePrintPagesAsPngsMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          origins: expect.arrayContaining(['http://127.0.0.1:59999']),
+        }),
+      );
       expect(offlineExact.engine).toBe('editable-visual-fallback');
       expect(offlineExact.buffer.subarray(0, 2).toString('ascii')).toBe('PK');
     } finally {
