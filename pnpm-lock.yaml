@@ -9,101 +9,101 @@ importers:
   .:
     dependencies:
       '@fontsource-variable/archivo':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/bodoni-moda':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/bricolage-grotesque':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/cinzel':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/cormorant-garamond':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/dm-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/figtree':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/fira-code':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/fraunces':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/inter':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/jetbrains-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/lora':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/manrope':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/montserrat':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/newsreader':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/outfit':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/playfair-display':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/plus-jakarta-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/raleway':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/sora':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/source-sans-3':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/space-grotesk':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/syne':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/urbanist':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/work-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/ibm-plex-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/instrument-serif':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/lato':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/libre-baskerville':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/merriweather':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/poppins':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/roboto':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@4.13.23)
@@ -374,101 +374,101 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/archivo@5.3.1':
-    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
+  '@fontsource-variable/archivo@6.0.0':
+    resolution: {integrity: sha512-dWLt400bTsv722kvSHbtY82TljY6zreUEJijKQtJfbrR3hv9jO/xknO0wrYQegcWAe0Ymf3HGjjJ6cuAb01QyA==}
 
-  '@fontsource-variable/bodoni-moda@5.3.1':
-    resolution: {integrity: sha512-EqTx5JD+f4foczINhaKWY4JyuPsrQh6O4cpnDXcIoWR65OI/R0ApYGBOBZsx5eAe0fdg6rnlk3OKvRR76aSdPg==}
+  '@fontsource-variable/bodoni-moda@6.0.0':
+    resolution: {integrity: sha512-GZzd3eTezwHWBPZ5xxlEkTIi/hZF3cyViyf0L3xvhLcBWg6PzLu30gtuUPUMMOIR2hxuMIB0BMUBcNyn5ZeMMw==}
 
-  '@fontsource-variable/bricolage-grotesque@5.3.1':
-    resolution: {integrity: sha512-fa9c5GsthD47je1Lx62e/n5/fFnVwnpi5pzVgWGeCwhuNuJF6Bcw8Uoocj+QdJwxeER1QyiOF4rMlc4kuEGVhQ==}
+  '@fontsource-variable/bricolage-grotesque@6.0.0':
+    resolution: {integrity: sha512-9A6haun74vEn924iMR46VtYZMO1wtHG3RLl6UK4g1Wd+1PP2ZIYzDz8do2VvQ75+12tywg4o8qHcCMIh9G4NIg==}
 
-  '@fontsource-variable/cinzel@5.3.1':
-    resolution: {integrity: sha512-EdOgkXcXp7MlKfFRgZlP3no40zPPrqKqj62BdAgs/Qs/WYbioooIbiRvZABodFpvTUvqmZVTRt61uacaudZHIg==}
+  '@fontsource-variable/cinzel@6.0.0':
+    resolution: {integrity: sha512-bw4rRs/NJLAjtbxGNqhUBFCEdd8VosSbzVEK7xzc7CNygp+B49/jIgPUFfTtO+6/tJrPPl9QMGxrqbGvvQj0Rw==}
 
-  '@fontsource-variable/cormorant-garamond@5.3.1':
-    resolution: {integrity: sha512-mcwrbdrss8zp9pRnunmOWJfzKG5ePN2HCkpe+TWYXT5vGx036wfUskaZn/DNQbqzU/9JLWC2J/3xNSsZNGUFeQ==}
+  '@fontsource-variable/cormorant-garamond@6.0.0':
+    resolution: {integrity: sha512-jifNsQ0XmbxFXe2EfXI1HeG0guLUHkfgphxnokdWElnI65j6udTHHWkrTeUYQTs/34jhfUNbczqc5Qfk9NBKSQ==}
 
-  '@fontsource-variable/dm-sans@5.3.1':
-    resolution: {integrity: sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg==}
+  '@fontsource-variable/dm-sans@6.0.0':
+    resolution: {integrity: sha512-4sap7Cq1XKLu7z6Gf2C8+S6uuaUt8m9OJ2uC64agNtA6TVzDkqziPjj2I4A703RBj2Rj/7H7n45ToDKcV5EbFA==}
 
-  '@fontsource-variable/figtree@5.3.1':
-    resolution: {integrity: sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw==}
+  '@fontsource-variable/figtree@6.0.0':
+    resolution: {integrity: sha512-fJjZUuNjKa3b/zyJzZC6+47M28sVtfJbaQjHziDSazPwhd+YpV9M967ygkPwVSvm6KHoZWBLG1aOruprrYh2Iw==}
 
-  '@fontsource-variable/fira-code@5.3.1':
-    resolution: {integrity: sha512-oAo260uOuppbU9jM3fHISk7EFMiV2Rl9s1Lfd5NGVS9yJIUAjdtraTTz1iCL/glrum7T8oWOuiqj2MnoSdBIrg==}
+  '@fontsource-variable/fira-code@6.0.0':
+    resolution: {integrity: sha512-6yS7zdMQs6fr6b9WijMYj0nm2c0T9diKzkVU+7L2xfdfcqHp31IE2tnjU2Tqu1fK84WUYFs9xDQ/tTWH//tKsA==}
 
-  '@fontsource-variable/fraunces@5.3.1':
-    resolution: {integrity: sha512-/OitBdfr1lVvUPNyR/AYqc0qhzcA0woIXa+aaVj07oXBr9eTvKa7L9S9tpLTgW/9s6Ye6sZ9f+wSlmLGhGZO3g==}
+  '@fontsource-variable/fraunces@6.0.0':
+    resolution: {integrity: sha512-rjSW1m6lFOsvMnp1QvqaC6vjdaAMPCfmTO5SYgRiHQzI4pDytOBH5SrxdoU7nO+Pm/MUlVyLZv4geeRPJtZdqw==}
 
-  '@fontsource-variable/inter@5.3.1':
-    resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
+  '@fontsource-variable/inter@6.0.0':
+    resolution: {integrity: sha512-sMmOXLk3u91uicB3uoUosbHxmCsVDkUmoLLWerjtW84E7GM7+l7UWnL88QpLGBu+Q+LSVGRUAke1POLzaTCFng==}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+  '@fontsource-variable/jetbrains-mono@6.0.0':
+    resolution: {integrity: sha512-AT+eaG6UbSPcSRfaavnNI7qQMYWUW8lZEOM88VXM5LnTjCyIcLEkQvq8SK2/tvMpSUnBB3m40Ac6WoqhVR4eXg==}
 
-  '@fontsource-variable/lora@5.3.1':
-    resolution: {integrity: sha512-kXjw7bJFMe0PThUQpjXZM7L5kX032oawElrlALrzLUSae7nVD3h0UDxDPjJXU/Cq5ZllGt04lrlIuSLdwk+KfQ==}
+  '@fontsource-variable/lora@6.0.0':
+    resolution: {integrity: sha512-I+n24KBp5BMWguNv6BbOi7TFnEvKlZ8ofylPQA2QDyGAFGMOufSYWgIuJVTiXoiuXQlJSkM1/5wF18cBblGwSQ==}
 
-  '@fontsource-variable/manrope@5.3.2':
-    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
+  '@fontsource-variable/manrope@6.0.0':
+    resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
 
-  '@fontsource-variable/montserrat@5.3.1':
-    resolution: {integrity: sha512-KlgXE1upHkZ4oVuzjI1RgIvHweICnltgti0Z5UA+Yq9bUuHb/1KL9NSeQlqNWLFNmvyfoeffak00DBmW1XfQRg==}
+  '@fontsource-variable/montserrat@6.0.0':
+    resolution: {integrity: sha512-7vhFDzT3bpJRaAhGkoM7PiQrWnvxmv0O0phCUL08QZFc7/mi9RASQTEraGcOD74SpDU6POL3tEQqX+GJhRchvQ==}
 
-  '@fontsource-variable/newsreader@5.3.1':
-    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+  '@fontsource-variable/newsreader@6.0.0':
+    resolution: {integrity: sha512-53a46pzbL3PY1V5Rnt/XktWfhitOuTCPwz/4nK8LOdGt5F+D1ttG3a9mA77YkqdTWnjiG6sYWvDFhYzJQTkVYw==}
 
-  '@fontsource-variable/outfit@5.3.1':
-    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
+  '@fontsource-variable/outfit@6.0.0':
+    resolution: {integrity: sha512-hwzsy4fgMO65Rmb3brRQT2LE3EhrgPX7iK+gHWy/hoqcOCPSWXjHmKgtbR0Of690AaCdJ8p0WN6NxHqRHr1T9A==}
 
-  '@fontsource-variable/playfair-display@5.3.1':
-    resolution: {integrity: sha512-mdMgIReoDsChVlJ+HMEVLtSV0TdeMA0mCQxmMuBZhPQvJ2Cz92swOUx7L+f7tgZBj+iJF51auwTsAoItvL+ehw==}
+  '@fontsource-variable/playfair-display@6.0.0':
+    resolution: {integrity: sha512-lngL5G1lyjewthrOG1JgkeX0L7e8pNyNV0LeZr+AqPdUpm/qr2STBnrkP7mPPAP46CPbg8l2gLYnl5digwx34g==}
 
-  '@fontsource-variable/plus-jakarta-sans@5.3.1':
-    resolution: {integrity: sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg==}
+  '@fontsource-variable/plus-jakarta-sans@6.0.0':
+    resolution: {integrity: sha512-DTvsg1u5zdHWhaUXXbdY2dtzK4hszGD9bJZj6HIZj+zhrNTU0Vsvfcnqly+v8jiYTHZTu7V0aKBA9FPhMQr8Nw==}
 
-  '@fontsource-variable/raleway@5.3.1':
-    resolution: {integrity: sha512-TGHi5mqPBSOYs4SwDNbrcwxbDRiLAx2EJSLKtSQKYCcClB+MLKIDWm7SIpurYlxOCB1cJnfTxlDx5JQblqIh8A==}
+  '@fontsource-variable/raleway@6.0.0':
+    resolution: {integrity: sha512-3b8HhTqLe+cNPMlXOMSXTXvhmAKKSbBD2FQmfCPXxbYruXlbRc+xbiTzTu6JlFyoWJDbQwgdWbANJF1Fr/xvoQ==}
 
-  '@fontsource-variable/sora@5.3.1':
-    resolution: {integrity: sha512-51uJPQjPEb8Laes5+iVksx/Zv4sLPbhkF+/d6W8AlD+bsdsEQIROdCd6o9Blt3RVxwtiUup3BdoJjjVips5LGA==}
+  '@fontsource-variable/sora@6.0.0':
+    resolution: {integrity: sha512-08eiY1S9OmeDFLQzVQoXTZPUG1flmip/ROv8GdSluPOxgdjqaJkmRgCmsdVL0QBcylw9wPEPQ8+NLZNoHcBG2w==}
 
-  '@fontsource-variable/source-sans-3@5.3.2':
-    resolution: {integrity: sha512-G1t3yt64PlbNXspYNxXe3chh/cv6K1gTOmV36MCaDkmfTyNOaUB7Aqhs/ceUlOxIDvn1rOpwV2eViE/ke+F+Gw==}
+  '@fontsource-variable/source-sans-3@6.0.0':
+    resolution: {integrity: sha512-yosOYKXRU1O37PiODtJIF1hOcuLR5xPsU9V8ZUhxTWM34D99Z2FT9jI9ntpnJGiJtCOCIsnsJxOu3+n8e/OOrg==}
 
-  '@fontsource-variable/space-grotesk@5.3.1':
-    resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
+  '@fontsource-variable/space-grotesk@6.0.0':
+    resolution: {integrity: sha512-yG/uFNahCBQBuT+j34AqiuaOk5IJvxO50+SILQeRfqmhYdWlUGsrbDBLv2//xRckBNsjYnVAZV7PVGrulejcmA==}
 
-  '@fontsource-variable/syne@5.3.1':
-    resolution: {integrity: sha512-vsLN6OSEUqKJ9xHf5SRUeD7Q+3GQGjxoQUFwX2s9ARtQe6yiCayfhITJVFJ+KAINdxcwM1SbFyMhyFTIPuGjmQ==}
+  '@fontsource-variable/syne@6.0.0':
+    resolution: {integrity: sha512-W3dfskHWD+DWM8sNOgtzvLQTGbtO0ItKK4aVgUy6vXhQ5rfrSW5Ch1olXaJw35pbOjXjMOh3w1TmHBYtFDbLdQ==}
 
-  '@fontsource-variable/urbanist@5.3.1':
-    resolution: {integrity: sha512-AFSOQIHZRTNhKOG1u8ci9E3aQW1kYQ7k7VaCU7zL4nLYL1wEB+LG6SYFpRFjmaBJjWS9pNNSzUrcUttRPG6MBA==}
+  '@fontsource-variable/urbanist@6.0.0':
+    resolution: {integrity: sha512-6iJVvkE9mK8uqqdmWFDOEl8iG2Rp+D7V4ZSUpGIOoVfEd5FwvkQ/+5YzIuLlJci57lcXFC94g4ysfSbQCqrtKQ==}
 
-  '@fontsource-variable/work-sans@5.3.1':
-    resolution: {integrity: sha512-ay4oQBEKhSsNNqWHULyZbhRRuhLAHypibz/sKpCLN9gGM9x4zWCsbx59FUlQ60aqI+VrSwGabEJXxPZ67btXyQ==}
+  '@fontsource-variable/work-sans@6.0.0':
+    resolution: {integrity: sha512-j7fAwDnO5i9Vbtr9oSCNrUyPn7ANMaRO/p3kDq7u2+m7072x3BuMrCWnBCTJc65DeaZaeU6ZPLeuYLTdzEjuSw==}
 
-  '@fontsource/ibm-plex-sans@5.3.1':
-    resolution: {integrity: sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==}
+  '@fontsource/ibm-plex-sans@6.0.0':
+    resolution: {integrity: sha512-L8r1xxGj/CtzvHP8wpyJlubDdzG34PE1cK9gjxedSpHmm1GEqUduYEDMSNCjClqUNqIq3sZil40djT9ZItIB3w==}
 
-  '@fontsource/instrument-serif@5.3.1':
-    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+  '@fontsource/instrument-serif@6.0.0':
+    resolution: {integrity: sha512-pUP1DxGYTtO3t8fmo7wSJwQa5wXtvyG+As1nTWqtwGuIdvfowd2TKgqTMiL7Vo3lKHsPr8bHi2vGLiCGhDBhXw==}
 
-  '@fontsource/lato@5.3.1':
-    resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
+  '@fontsource/lato@6.0.0':
+    resolution: {integrity: sha512-lJlbI/SmC43kX9v3vIdx7BJmn/zA8ZGiHJsyyyGi59mC3SqKTEqte6+8nJOdc3NeVhoCPMkGqwlTkHmKWYPPNw==}
 
-  '@fontsource/libre-baskerville@5.3.1':
-    resolution: {integrity: sha512-U+fZ5mF52rvVFLKxrijvwPV6PBgZ2h5eD1ULvzc16RXnv0d6zX935qkTx0b684VuF04dN/t20WQXGHdr4F4Onw==}
+  '@fontsource/libre-baskerville@6.0.0':
+    resolution: {integrity: sha512-2+OGb+IR5BYrme+mZxzssx+y+X3sJa0WUyB6p/7J6MQG0sg7GvV4IuW8VPoBOpAAteyat24bFGlMydE/XC/4nA==}
 
-  '@fontsource/merriweather@5.3.1':
-    resolution: {integrity: sha512-pdgsIA85WYDkEGRhnquVIo6xZ8VC0idOmvprCmy6mb1FTDEdsIxelaXG2jSf+EYrtiAr/Me6/Gz3fUFo6nYeTQ==}
+  '@fontsource/merriweather@6.0.0':
+    resolution: {integrity: sha512-iA7vy/iylr4s37YP8g3qqtT0LYi09YeDFmGsOKJfRfOKQb3YjD3IlLfOo58IwlrDhdAvScBttCm0BCKAHaxTMA==}
 
-  '@fontsource/poppins@5.3.1':
-    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
+  '@fontsource/poppins@6.0.0':
+    resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
 
-  '@fontsource/roboto@5.3.1':
-    resolution: {integrity: sha512-tkzW42hwQnrcWdr3yjZldgTslD3z9l8z93BE478r/hAWTDKoq4fZR6tgAaGVheYH8j+M/ffa8R8iaDPsau2fyw==}
+  '@fontsource/roboto@6.0.0':
+    resolution: {integrity: sha512-uqV0HuNQAONFeDFZ/cxkoT4pC0ftETpTV9E5Gj2djuFqQFW+DCrIxpokx7z/vSMu9s5FubN2UOpFiVocUD/QhQ==}
 
   '@hono/node-server@2.1.11':
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
@@ -2194,69 +2194,69 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/archivo@5.3.1': {}
+  '@fontsource-variable/archivo@6.0.0': {}
 
-  '@fontsource-variable/bodoni-moda@5.3.1': {}
+  '@fontsource-variable/bodoni-moda@6.0.0': {}
 
-  '@fontsource-variable/bricolage-grotesque@5.3.1': {}
+  '@fontsource-variable/bricolage-grotesque@6.0.0': {}
 
-  '@fontsource-variable/cinzel@5.3.1': {}
+  '@fontsource-variable/cinzel@6.0.0': {}
 
-  '@fontsource-variable/cormorant-garamond@5.3.1': {}
+  '@fontsource-variable/cormorant-garamond@6.0.0': {}
 
-  '@fontsource-variable/dm-sans@5.3.1': {}
+  '@fontsource-variable/dm-sans@6.0.0': {}
 
-  '@fontsource-variable/figtree@5.3.1': {}
+  '@fontsource-variable/figtree@6.0.0': {}
 
-  '@fontsource-variable/fira-code@5.3.1': {}
+  '@fontsource-variable/fira-code@6.0.0': {}
 
-  '@fontsource-variable/fraunces@5.3.1': {}
+  '@fontsource-variable/fraunces@6.0.0': {}
 
-  '@fontsource-variable/inter@5.3.1': {}
+  '@fontsource-variable/inter@6.0.0': {}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+  '@fontsource-variable/jetbrains-mono@6.0.0': {}
 
-  '@fontsource-variable/lora@5.3.1': {}
+  '@fontsource-variable/lora@6.0.0': {}
 
-  '@fontsource-variable/manrope@5.3.2': {}
+  '@fontsource-variable/manrope@6.0.0': {}
 
-  '@fontsource-variable/montserrat@5.3.1': {}
+  '@fontsource-variable/montserrat@6.0.0': {}
 
-  '@fontsource-variable/newsreader@5.3.1': {}
+  '@fontsource-variable/newsreader@6.0.0': {}
 
-  '@fontsource-variable/outfit@5.3.1': {}
+  '@fontsource-variable/outfit@6.0.0': {}
 
-  '@fontsource-variable/playfair-display@5.3.1': {}
+  '@fontsource-variable/playfair-display@6.0.0': {}
 
-  '@fontsource-variable/plus-jakarta-sans@5.3.1': {}
+  '@fontsource-variable/plus-jakarta-sans@6.0.0': {}
 
-  '@fontsource-variable/raleway@5.3.1': {}
+  '@fontsource-variable/raleway@6.0.0': {}
 
-  '@fontsource-variable/sora@5.3.1': {}
+  '@fontsource-variable/sora@6.0.0': {}
 
-  '@fontsource-variable/source-sans-3@5.3.2': {}
+  '@fontsource-variable/source-sans-3@6.0.0': {}
 
-  '@fontsource-variable/space-grotesk@5.3.1': {}
+  '@fontsource-variable/space-grotesk@6.0.0': {}
 
-  '@fontsource-variable/syne@5.3.1': {}
+  '@fontsource-variable/syne@6.0.0': {}
 
-  '@fontsource-variable/urbanist@5.3.1': {}
+  '@fontsource-variable/urbanist@6.0.0': {}
 
-  '@fontsource-variable/work-sans@5.3.1': {}
+  '@fontsource-variable/work-sans@6.0.0': {}
 
-  '@fontsource/ibm-plex-sans@5.3.1': {}
+  '@fontsource/ibm-plex-sans@6.0.0': {}
 
-  '@fontsource/instrument-serif@5.3.1': {}
+  '@fontsource/instrument-serif@6.0.0': {}
 
-  '@fontsource/lato@5.3.1': {}
+  '@fontsource/lato@6.0.0': {}
 
-  '@fontsource/libre-baskerville@5.3.1': {}
+  '@fontsource/libre-baskerville@6.0.0': {}
 
-  '@fontsource/merriweather@5.3.1': {}
+  '@fontsource/merriweather@6.0.0': {}
 
-  '@fontsource/poppins@5.3.1': {}
+  '@fontsource/poppins@6.0.0': {}
 
-  '@fontsource/roboto@5.3.1': {}
+  '@fontsource/roboto@6.0.0': {}
 
   '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:
